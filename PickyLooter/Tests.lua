@@ -54,6 +54,19 @@ Add("rules.decide", "Each kind of loot gets the right decision", "Rules", functi
   return c.result("Greys below the minimum stay; everything else is looted")
 end)
 
+Add("rules.money", "Money amounts parse and print", "Rules", function()
+  local c, M = Checker(), ns.ParseMoney
+  for text, want in pairs({ ["1g 2s 3c"] = 10203, ["1g50s"] = 15000, ["75s"] = 7500, ["20c"] = 20, ["150"] = 150,
+      ["0"] = 0, ["2G"] = 20000, ["1s 5c"] = 105 }) do
+    c.eq("'" .. text .. "'", M(text), want)
+  end
+  for _, bad in ipairs({ "", "abc", "1.5s", "5x", "s" }) do c.eq("'" .. bad .. "' is not money", M(bad), nil) end
+  c.eq("10203 prints as", ns.MoneyText(10203), "1g 2s 3c")
+  c.eq("0 prints as", ns.MoneyText(0), "0c")
+  c.eq("5000 prints as", ns.MoneyText(5000), "50s")
+  return c.result("Gold, silver and copper all work")
+end)
+
 ---------------------------------------------------------------------------------------------------
 -- Client: what this game version has
 
@@ -95,6 +108,7 @@ Add("env.settings", "Saved settings are valid", "Environment", function()
   for key, want in pairs(ns.DEFAULTS) do c.eq(key .. " type", type(db[key]), type(want)) end
   c.eq("minimum is 0 or more", db.minCopper >= 0, true)
   c.eq("room slots is 0 or more", db.roomSlots >= 0, true)
+  c.eq("settings panel registered", ns.Category() ~= nil, true)
   if GetCVarBool("autoLootDefault") then c.warn("Blizzard Auto Loot", "on: it loots everything (/picky autoloot off)") end
   return c.result("Settings look right")
 end)

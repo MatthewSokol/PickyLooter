@@ -1,0 +1,192 @@
+-- /picky and the settings panel (Esc > Options > AddOns > PickyLooter).
+
+local ADDON, ns = ...
+local P = ns.Print
+
+-- "1g 2s 3c", "1g50s", "75s", "20c", or a bare number of copper. nil when it isn't money.
+function ns.ParseMoney(text)
+  text = (text or ""):lower():gsub("%s+", "")
+  if text == "" then return nil end
+  if text:match("^%d+$") then return tonumber(text) end
+  local total, rest = 0, text
+  for _, unit in ipairs({ { "g", 10000 }, { "s", 100 }, { "c", 1 } }) do
+    local n, after = rest:match("^(%d+)" .. unit[1] .. "(.*)$")
+    if n then total, rest = total + tonumber(n) * unit[2], after end
+  end
+  if rest ~= "" or total == 0 and not text:match("^0") then return nil end
+  return total
+end
+
+local function OnOff(v) return v and "|cff33ff99on|r" or "|cffff4040off|r" end
+
+local function Status()
+  local db = ns.DB()
+  P("%s. Loots grey stacks worth at least %s; money, quest items and better than grey always.",
+    OnOff(db.enabled), ns.Money(db.minCopper))
+  P("Close when only cheap greys are left: %s. Report what's left: %s.", OnOff(db.closeWhenDone), OnOff(db.report))
+  P("Bag room: %s.", db.roomSlots > 0 and ("every grey while " .. db.roomSlots .. " bag slots are free") or OnOff(false))
+  P("Blizzard Auto Loot: %s%s", OnOff(GetCVarBool("autoLootDefault")),
+    GetCVarBool("autoLootDefault") and " (it takes everything first: /picky autoloot off)" or " (good: PickyLooter auto-loots)")
+end
+
+local function SetBlizzardAutoLoot(on)
+  SetCVar("autoLootDefault", on and "1" or "0")
+  P("Blizzard Auto Loot is now %s.%s", OnOff(on), on and " PickyLooter can't filter while it's on." or
+    " PickyLooter auto-loots for you; hold Shift while looting to take everything.")
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+ns.SetBlizzardAutoLoot = SetBlizzardAutoLoot
+
+local TOGGLES = { close = "closeWhenDone", report = "report", debug = "debug" }
+
+local function Help()
+  P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
+  P("|cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
+  P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200config|r · |cffffd200debug|r · |cffffd200test|r")
+end
+
+function ns.Slash(msg)
+  local db = ns.DB()
+  local cmd, rest = (msg or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
+  if cmd == "" or cmd == "status" then return Status() end
+  if cmd == "help" then return Help() end
+  if cmd == "on" or cmd == "off" then
+    db.enabled = cmd == "on"; P("PickyLooter is %s.", OnOff(db.enabled))
+  elseif cmd == "min" then
+    local c = ns.ParseMoney(rest)
+    if not c then return P("Give an amount, like |cffffd200/picky min 1s 50c|r or |cffffd200/picky min 2g|r.") end
+    db.minCopper = c; P("Grey stacks worth at least %s are looted.", ns.Money(c))
+  elseif cmd == "room" then
+    local n = rest == "off" and 0 or tonumber(rest)
+    if not n or n < 0 then return P("Give a number of free bag slots, or off.") end
+    db.roomSlots = math.floor(n)
+    P(n > 0 and ("Every grey is looted while %d bag slots are free."):format(n) or "Bag-room rule is off.")
+  elseif cmd == "autoloot" and (rest == "on" or rest == "off") then
+    return SetBlizzardAutoLoot(rest == "on")
+  elseif cmd == "config" or cmd == "options" then
+    return ns.OpenSettings()
+  elseif cmd == "test" then
+    return ns.RunTests()
+  elseif TOGGLES[cmd] then
+    local key = TOGGLES[cmd]
+    if rest == "on" then db[key] = true elseif rest == "off" then db[key] = false else db[key] = not db[key] end
+    P("%s: %s", cmd, OnOff(db[key]))
+  else
+    return Help()
+  end
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
+SLASH_PICKYLOOTER1, SLASH_PICKYLOOTER2 = "/picky", "/pickylooter"
+SlashCmdList.PICKYLOOTER = function(msg) ns.Slash(msg) end
+
+---------------------------------------------------------------------------------------------------
+-- Settings panel
+
+local category
+local refreshers = {}
+function ns.RefreshPanel() for _, fn in ipairs(refreshers) do fn() end end
+function ns.Category() return category end
+
+local function Text(parent, template, text, anchor, x, y)
+  local fs = parent:CreateFontString(nil, "ARTWORK", template)
+  fs:SetPoint("TOPLEFT", anchor, anchor == parent and "TOPLEFT" or "BOTTOMLEFT", x, y)
+  fs:SetWidth(560); fs:SetJustifyH("LEFT"); fs:SetText(text)
+  return fs
+end
+
+local function Check(parent, label, key, anchor, y)
+  local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+  cb:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, y or -4)
+  cb.Text:SetText(label)
+  cb:SetScript("OnClick", function(self) ns.DB()[key] = self:GetChecked() and true or false end)
+  refreshers[#refreshers + 1] = function() cb:SetChecked(ns.DB()[key]) end
+  return cb
+end
+
+local function Box(parent, width, anchor, x, y, get, set)
+  local eb = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+  eb:SetSize(width, 20); eb:SetAutoFocus(false)
+  eb:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", x, y)
+  local function apply(self)
+    if not set(self:GetText()) then P("That isn't a valid amount.") end
+    self:SetText(get()); self:ClearFocus()
+  end
+  eb:SetScript("OnEnterPressed", apply)
+  eb:SetScript("OnEditFocusLost", function(self) self:SetText(get()) end)
+  eb:SetScript("OnEscapePressed", function(self) self:SetText(get()); self:ClearFocus() end)
+  refreshers[#refreshers + 1] = function() eb:SetText(get()) end
+  return eb
+end
+
+local function MoneyText(c)
+  local g, s, k = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
+  local parts = {}
+  if g > 0 then parts[#parts + 1] = g .. "g" end
+  if s > 0 then parts[#parts + 1] = s .. "s" end
+  if k > 0 or #parts == 0 then parts[#parts + 1] = k .. "c" end
+  return table.concat(parts, " ")
+end
+ns.MoneyText = MoneyText
+
+local function BuildPanel()
+  local panel = CreateFrame("Frame")
+  panel.name = "PickyLooter"
+  local title = Text(panel, "GameFontNormalLarge", "PickyLooter", panel, 16, -16)
+  local intro = Text(panel, "GameFontHighlightSmall", "Auto-loots everything except grey stacks worth less than " ..
+    "the minimum below (vendor price x stack size). Money, quest items and anything better than grey are always looted.",
+    title, 0, -8)
+
+  local on = Check(panel, "Enabled", "enabled", intro, -8)
+  local minLabel = Text(panel, "GameFontNormal", "Minimum grey stack value (like 1g 2s 3c, 50s or 75c; press Enter):", on, 0, -10)
+  Box(panel, 120, minLabel, 6, -6, function() return MoneyText(ns.DB().minCopper) end, function(t)
+    local c = ns.ParseMoney(t); if c then ns.DB().minCopper = c end; return c
+  end)
+  local close = Check(panel, "Close the loot window when only cheap greys are left", "closeWhenDone", minLabel, -32)
+  local report = Check(panel, "Say in chat how many cheap greys were left", "report", close)
+
+  local roomLabel = Text(panel, "GameFontNormal", "Loot every grey while at least this many bag slots are free (0 = off):", report, 0, -10)
+  Box(panel, 50, roomLabel, 6, -6, function() return tostring(ns.DB().roomSlots) end, function(t)
+    local n = tonumber(t); if n and n >= 0 then ns.DB().roomSlots = math.floor(n) end; return n
+  end)
+
+  local blizzHead = Text(panel, "GameFontNormal", "Blizzard's Auto Loot", roomLabel, 0, -36)
+  local blizzNote = Text(panel, "GameFontHighlightSmall", "", blizzHead, 0, -4)
+  local btn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+  btn:SetSize(260, 22); btn:SetPoint("TOPLEFT", blizzNote, "BOTTOMLEFT", 0, -6)
+  btn:SetScript("OnClick", function() SetBlizzardAutoLoot(not GetCVarBool("autoLootDefault")) end)
+  refreshers[#refreshers + 1] = function()
+    local blizz = GetCVarBool("autoLootDefault")
+    blizzNote:SetText(blizz and "|cffff8040On:|r it takes everything before PickyLooter can choose, so cheap greys get looted too."
+      or "|cff33ff99Off:|r PickyLooter auto-loots for you. Hold Shift while looting to take everything, the usual way.")
+    btn:SetText(blizz and "Turn off Blizzard Auto Loot" or "Turn Blizzard Auto Loot back on")
+  end
+
+  panel:SetScript("OnShow", function()
+    ns.RefreshPanel()
+    ns.Journal("acc-settings", true)
+  end)
+  if Settings and Settings.RegisterCanvasLayoutCategory then
+    category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
+    Settings.RegisterAddOnCategory(category)
+  elseif InterfaceOptions_AddCategory then
+    InterfaceOptions_AddCategory(panel)
+    category = panel
+  end
+end
+
+function ns.OpenSettings()
+  if not category then return end
+  if Settings and Settings.OpenToCategory and category.GetID then
+    Settings.OpenToCategory(category:GetID())
+  elseif InterfaceOptionsFrame_OpenToCategory then
+    InterfaceOptionsFrame_OpenToCategory(category)
+  end
+end
+
+local f = CreateFrame("Frame")
+f:RegisterEvent("PLAYER_LOGIN")
+f:SetScript("OnEvent", function(self)
+  self:UnregisterEvent("PLAYER_LOGIN")
+  BuildPanel()
+end)
