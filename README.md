@@ -1,7 +1,51 @@
 # PickyLooter
 
-A WoW Forever addon (in development) that auto-loots everything except grey (Poor) stacks worth less
-than a minimum you set (vendor price × stack size).
+Auto-loot everything **except grey (Poor) stacks worth less than a minimum you set**. A grey stack is
+looted when its vendor value (sell price × stack size) is at or above the minimum; cheaper greys stay on
+the corpse. Money, currency, quest items and anything better than grey are always looted.
+
+For WoW Forever (interface 16001) and Classic Era (11509).
+
+## How it works
+
+- When a loot window opens, PickyLooter reads each slot and loots the ones that qualify.
+- **Blizzard's own Auto Loot must be off.** It loots everything before an addon can choose. PickyLooter
+  never changes that setting by itself: it tells you at login, and `/picky autoloot off` (or the button
+  in the settings) turns it off when you ask. PickyLooter then does the auto-looting.
+- **Hold Shift** (your Auto Loot key) while looting to take everything the usual way.
+- When only cheap greys are left, the loot window closes (optional), so the rest stays on the corpse.
+- Locked slots (group rolls, loot that isn't yours) are left alone, and so are bind-on-pickup prompts:
+  you still confirm those yourself.
+- If an item's price isn't in the client's cache yet, PickyLooter waits up to a second for it. If the
+  price never arrives, the item is looted, so nothing worth keeping is lost.
+- Fishing and other loot windows follow the same rules.
+
+## Options
+
+`/picky` shows the status. Esc → Options → AddOns → PickyLooter (or `/picky config`) has the same settings.
+
+| Command | What it does |
+|---|---|
+| `/picky on` / `off` | Turn PickyLooter on or off |
+| `/picky min 1g 2s 3c` | The minimum grey stack value (`50s`, `75c`, or a bare number of copper) |
+| `/picky close on` / `off` | Close the loot window when only cheap greys are left (default on) |
+| `/picky report on` / `off` | One chat line per corpse saying how many cheap greys were left |
+| `/picky room 10` / `off` | Loot every grey while at least 10 bag slots are free |
+| `/picky skin on` / `off` | Loot every grey from skinnable corpses when you know Skinning (default on) |
+| `/picky party on` / `off` | Same, while you're in a group with a skinner (the game doesn't show others' professions, so you say so) |
+| `/picky autoloot on` / `off` | Blizzard's Auto Loot setting |
+| `/picky debug` | Print a line per loot slot with the decision and why |
+| `/picky test` | Run the self-tests (they never loot or change settings) |
+
+A corpse counts as skinnable when its tooltip says "Skinnable". When the corpse can't be read (you
+looted it without targeting or hovering it), it counts as skinnable, so a skinner is never left with a
+corpse they can't skin.
+
+## Developer notes
+
+[Mechanic](https://github.com/Falkicon/Mechanic) is optional: with it, the self-tests show in its Tests
+tab and debug lines go to its console. PickyLooter works the same without it. The offline checks run
+with `node tools/check-all.js` (after `npm ci --prefix tools`).
 
 ## License
 

@@ -1,0 +1,67 @@
+# Release testing checklist
+
+The standing checklist for the next release. When a unit of work starts, its rows go in as their own group under 2.2 (`2.2.n <title> (#PR)`). After a release ships, the released groups go and the standing rows are unticked.
+
+Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Journal step ids in backticks (`acc-loot-worth`) name what the game recorded. Rows tagged **`auto executed · <trigger>`** are run by Claude; **`auto validated`** rows are proven by the journal, the gate or a script (you can only Override them, with a note); untagged rows need your eyes. A problem you note on any row is a failed test: it blocks the release unless you defer it.
+
+```
+Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
+Waiting since the last release (none yet): 1 change, 27 rows
+```
+
+`wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
+
+<details open><summary><strong>1 Stage 1: automated</strong> · 0 / 2</summary>
+
+- [ ] 1.1 `pipeline.js prep <version>` passed in a clean checkout: check, smoke tests, gate tests, package, verifyPackage `auto executed · when you say you're ready` `auto validated`
+- [ ] 1.2 `node tools/check-all.js --release` is GREEN `auto executed · after prep` `auto validated`
+
+</details>
+
+<details open><summary><strong>2.1 Stage 2: <code>_forever_</code> smoke</strong> · 0 / 5</summary>
+
+- [ ] 2.1.1 `wow-env snapshot pre-smoke --client forever` `auto executed · game closed`
+- [ ] 2.1.2 Clean install: `wow-env profile clean --addon PickyLooter`, install, restart the game. No Lua errors (`smoke-login`, `smoke-selftest`) `auto validated`
+- [ ] 2.1.3 Without Mechanic: `wow-env profile disable !Mechanic Mechanic`, `/reload`. No errors, nothing mentions Mechanic `auto validated`
+- [ ] 2.1.4 No other addons: `wow-env profile only PickyLooter !BugGrabber BugSack`. `/picky test` passes (`smoke-selftest`) `auto validated`
+- [ ] 2.1.5 `wow-env restore --client forever` `auto executed · after you say the pass is done`
+
+</details>
+
+<details open><summary><strong>2.2 Stage 2: <code>_forever_</code> acceptance</strong> · 0 / 20</summary>
+
+Start with `/picky debug` on and BugSack open.
+
+<details open><summary><strong>2.2.1 Loot greys by stack value, options, skinner (#1, #2, #3)</strong> · 0 / 19</summary>
+
+- [ ] 2.2.1.1 With Blizzard Auto Loot on, login says so once and points at `/picky autoloot off` (`acc-autoloot-warn`) `auto validated`
+- [ ] 2.2.1.2 `/picky autoloot off` turns Blizzard Auto Loot off (Interface → Controls shows it), and nothing changes it without you asking
+- [ ] 2.2.1.3 Right-clicking a corpse loots the money, whites, greens and quest items without a click on each slot. No "blocked" message (`acc-loot-unblocked` never appears)
+- [ ] 2.2.1.4 A grey stack worth at least the minimum is looted (`acc-loot-worth`) `auto validated`
+- [ ] 2.2.1.5 A grey stack worth less stays on the corpse, and the window closes (`acc-skip-cheap`) `auto validated`
+- [ ] 2.2.1.6 The corpse still sparkles, and right-clicking it again shows only the cheap grey
+- [ ] 2.2.1.7 Stack size counts: 3 × 40c (1s 20c) is looted with a 1s minimum
+- [ ] 2.2.1.8 Shift + right-click takes everything, cheap greys included
+- [ ] 2.2.1.9 `/picky min 5s` raises the minimum: a 3s grey now stays
+- [ ] 2.2.1.10 `/picky close off`: the window stays open with the cheap grey in it
+- [ ] 2.2.1.11 `/picky report on`: one chat line per corpse with how many were left
+- [ ] 2.2.1.12 `/picky room 10` with 10+ free slots: every grey is looted (`acc-lootall-bag-room`) `auto validated`
+- [ ] 2.2.1.13 A character with Skinning: cheap greys are looted from skinnable beasts (`acc-lootall-skinner-self`) `auto validated`, but not from humanoids
+- [ ] 2.2.1.14 Grouped with `/picky party on`: cheap greys are looted from skinnable corpses (`acc-lootall-skinner-party`) `auto validated`. Solo, the option does nothing
+- [ ] 2.2.1.15 Group loot: items being rolled on stay in the window, which doesn't close
+- [ ] 2.2.1.16 A bind-on-pickup item still asks you to confirm
+- [ ] 2.2.1.17 Full bags: the window stays open, no error spam
+- [ ] 2.2.1.18 Esc → Options → AddOns → PickyLooter opens the panel; each setting matches `/picky` (`acc-settings`) `auto validated`
+- [ ] 2.2.1.19 `/reload` keeps every setting
+
+</details>
+
+- [ ] 2.2.2 Gate: exit the game; `node tools/release-check.js` is GREEN (journal for this build, no PickyLooter errors) `auto executed · game exits` `auto validated`
+
+</details>
+
+<details open><summary><strong>3 Deploy</strong> · 0 / 0</summary>
+
+Deploy steps come from `pipeline.js prep` (`RELEASE.md`), written only when every row above passed.
+
+</details>
