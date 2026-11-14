@@ -73,13 +73,15 @@ end)
 Add("client.api", "Loot API this addon calls exists", "Client", function()
   local c = Checker()
   for _, name in ipairs({ "GetNumLootItems", "GetLootSlotType", "GetLootSlotInfo", "GetLootSlotLink", "LootSlot",
-      "CloseLoot", "GetCVarBool", "SetCVar", "IsModifiedClick" }) do
+      "CloseLoot", "GetCVarBool", "SetCVar", "IsModifiedClick", "IsInGroup", "UnitExists", "UnitIsDead", "UnitIsPlayer" }) do
     c.eq(name, type(_G[name]), "function")
   end
   c.eq("GetItemInfo", type((C_Item and C_Item.GetItemInfo) or GetItemInfo), "function")
   c.eq("C_Container.GetContainerNumFreeSlots", type(C_Container and C_Container.GetContainerNumFreeSlots), "function")
   c.eq("C_Timer.After", type(C_Timer and C_Timer.After), "function")
   if not (Enum and Enum.LootSlotType) then c.warn("Enum.LootSlotType", "missing: using 0-3") end
+  if not UNIT_SKINNABLE_LEATHER then c.warn("UNIT_SKINNABLE_LEATHER", "missing: every corpse counts as skinnable") end
+  if not (IsPlayerSpell or IsSpellKnown or GetSkillLineInfo) then c.warn("Skinning detection", "no API: skinSelf can't work") end
   return c.result("Everything is there")
 end)
 
@@ -97,6 +99,7 @@ Add("client.price", "Sell prices can be read", "Client", function()
   local price = select(11, GII(2589)) -- Linen Cloth, in every client's item cache sooner or later
   if price == nil then c.warn("Linen Cloth", "not cached yet: run the test again") else c.eq("Linen Cloth sells", price > 0, true) end
   c.eq("free bag slots", type(ns.FreeBagSlots()), "number")
+  c.eq("knows Skinning reads", type(ns.KnowsSkinning()), "boolean")
   return c.result("Prices and bag space read fine")
 end)
 

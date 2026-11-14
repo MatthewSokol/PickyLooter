@@ -10,6 +10,7 @@
 ## X-License: MIT
 
 Core.lua
+Skinner.lua
 Options.lua
 Tests.lua
 Mechanic.lua

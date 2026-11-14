@@ -24,7 +24,9 @@ local function Status()
   P("%s. Loots grey stacks worth at least %s; money, quest items and better than grey always.",
     OnOff(db.enabled), ns.Money(db.minCopper))
   P("Close when only cheap greys are left: %s. Report what's left: %s.", OnOff(db.closeWhenDone), OnOff(db.report))
-  P("Bag room: %s.", db.roomSlots > 0 and ("every grey while " .. db.roomSlots .. " bag slots are free") or OnOff(false))
+  P("Bag room: %s. Skinnable corpses: when I skin %s (Skinning %s), with a group skinner %s.",
+    db.roomSlots > 0 and ("every grey while " .. db.roomSlots .. " bag slots are free") or OnOff(false),
+    OnOff(db.skinSelf), ns.KnowsSkinning() and "known" or "not known", OnOff(db.skinParty))
   P("Blizzard Auto Loot: %s%s", OnOff(GetCVarBool("autoLootDefault")),
     GetCVarBool("autoLootDefault") and " (it takes everything first: /picky autoloot off)" or " (good: PickyLooter auto-loots)")
 end
@@ -37,11 +39,13 @@ local function SetBlizzardAutoLoot(on)
 end
 ns.SetBlizzardAutoLoot = SetBlizzardAutoLoot
 
-local TOGGLES = { close = "closeWhenDone", report = "report", debug = "debug" }
+local TOGGLES = { on = "enabled", close = "closeWhenDone", report = "report", skin = "skinSelf",
+  party = "skinParty", debug = "debug" }
 
 local function Help()
   P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
   P("|cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
+  P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
   P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200config|r · |cffffd200debug|r · |cffffd200test|r")
 end
 
@@ -150,7 +154,13 @@ local function BuildPanel()
     local n = tonumber(t); if n and n >= 0 then ns.DB().roomSlots = math.floor(n) end; return n
   end)
 
-  local blizzHead = Text(panel, "GameFontNormal", "Blizzard's Auto Loot", roomLabel, 0, -36)
+  local skinHead = Text(panel, "GameFontNormal", "Skinning: a corpse can only be skinned once it's empty.", roomLabel, 0, -36)
+  local skin = Check(panel, "Loot every grey from skinnable corpses when I know Skinning", "skinSelf", skinHead)
+  local party = Check(panel, "Loot every grey from skinnable corpses while I'm grouped with a skinner", "skinParty", skin, -2)
+  local partyNote = Text(panel, "GameFontHighlightSmall", "The game doesn't show other players' professions, so tick " ..
+    "this yourself when a skinner joins. It only applies while you're in a group.", party, 26, -2)
+
+  local blizzHead = Text(panel, "GameFontNormal", "Blizzard's Auto Loot", partyNote, -26, -14)
   local blizzNote = Text(panel, "GameFontHighlightSmall", "", blizzHead, 0, -4)
   local btn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
   btn:SetSize(260, 22); btn:SetPoint("TOPLEFT", blizzNote, "BOTTOMLEFT", 0, -6)
