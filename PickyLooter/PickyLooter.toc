@@ -1,0 +1,12 @@
+## Interface: 16001, 11509
+## Title: PickyLooter
+## Notes: Auto-loots everything except grey stacks worth less than a minimum you set (vendor price x stack size).
+## Author: MatthewSokol
+## Version: @project-version@
+## OptionalDeps: !Mechanic
+## SavedVariables: PickyLooterDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## Category: Loot
+## X-License: MIT
+
+Core.lua
