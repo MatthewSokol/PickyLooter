@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 1 change, 27 rows
+Waiting since the last release (none yet): 1 change, 30 rows
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -28,7 +28,7 @@ Waiting since the last release (none yet): 1 change, 27 rows
 
 </details>
 
-<details open><summary><strong>2.2 Stage 2: <code>_forever_</code> acceptance</strong> · 0 / 20</summary>
+<details open><summary><strong>2.2 Stage 2: <code>_forever_</code> acceptance</strong> · 0 / 23</summary>
 
 Start with `/picky debug` on and BugSack open.
 
@@ -56,7 +56,15 @@ Start with `/picky debug` on and BugSack open.
 
 </details>
 
-- [ ] 2.2.2 Gate: exit the game; `node tools/release-check.js` is GREEN (journal for this build, no PickyLooter errors) `auto executed · game exits` `auto validated`
+<details open><summary><strong>2.2.2 Full-stack value option (#5)</strong> · 0 / 3</summary>
+
+- [ ] 2.2.2.1 `/picky stack on`, then a single cheap grey that stacks (say 10c, stacks to 20) is looted; `/picky debug` says "as a full stack" (`acc-loot-full-stack`) `auto validated`
+- [ ] 2.2.2.2 With it on, a cheap grey that doesn't stack (a broken weapon or armor piece) still stays on the corpse
+- [ ] 2.2.2.3 The panel's "Value stackable greys as a full stack" box matches `/picky stack`, and `/reload` keeps it
+
+</details>
+
+- [ ] 2.2.3 Gate: exit the game; `node tools/release-check.js` is GREEN (journal for this build, no PickyLooter errors) `auto executed · game exits` `auto validated`
 
 </details>
 

@@ -7,4 +7,5 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ### Added
 - Auto-loot everything except grey stacks worth less than a minimum (vendor price × stack size, default 1 silver). Money, quest items and anything better than grey are always looted; the window closes when only cheap greys are left.
 - `/picky` commands and a settings panel: on/off, the minimum (gold, silver, copper), closing the window, a chat report, a bag-room rule, and a button for Blizzard's Auto Loot.
+- Full-stack option (`/picky stack on`): value a stackable grey by what a full bag slot of it is worth, however few dropped.
 - Skinner option: loot every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.

@@ -13,6 +13,8 @@ For WoW Forever (interface 16001) and Classic Era (11509).
   never changes that setting by itself: it tells you at login, and `/picky autoloot off` (or the button
   in the settings) turns it off when you ask. PickyLooter then does the auto-looting.
 - **Hold Shift** (your Auto Loot key) while looting to take everything the usual way.
+- **Full-stack value (optional):** `/picky stack on` values a stackable grey as a full stack, what one
+  bag slot holds, however few dropped. A 5c grey that stacks to 20 then counts as 1s.
 - When only cheap greys are left, the loot window closes (optional), so the rest stays on the corpse.
 - Locked slots (group rolls, loot that isn't yours) are left alone, and so are bind-on-pickup prompts:
   you still confirm those yourself.
@@ -28,6 +30,7 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 |---|---|
 | `/picky on` / `off` | Turn PickyLooter on or off |
 | `/picky min 1g 2s 3c` | The minimum grey stack value (`50s`, `75c`, or a bare number of copper) |
+| `/picky stack on` / `off` | Value stackable greys as a full stack (price × max stack size) instead of what dropped (default off) |
 | `/picky close on` / `off` | Close the loot window when only cheap greys are left (default on) |
 | `/picky report on` / `off` | One chat line per corpse saying how many cheap greys were left |
 | `/picky room 10` / `off` | Loot every grey while at least 10 bag slots are free |
