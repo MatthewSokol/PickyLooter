@@ -1,0 +1,21 @@
+# For the CurseForge / BigWigs packager (and Mechanic's release tooling). The addon lives in the
+# PickyLooter/ subfolder; move-folders makes it the zip's single top-level PickyLooter/ folder.
+package-as: PickyLooter
+
+move-folders:
+  PickyLooter/PickyLooter: PickyLooter
+
+ignore:
+  - tools
+  - dist
+  - .devroutine
+  - BACKLOG.md
+  - CLAUDE.md
+  - TESTING.md
+  - install.ps1
+  - package.ps1
+  - .luacheckrc
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
