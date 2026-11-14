@@ -15,6 +15,7 @@ ns.DEFAULTS = {
   minCopper = 100,        -- 1 silver
   closeWhenDone = true,   -- close the window when only cheap greys are left
   roomSlots = 0,          -- loot every grey while this many bag slots are free (0 = off)
+  fullStack = false,      -- value a stackable grey as a full stack (what one bag slot holds)
   report = false,         -- one chat line per corpse with what was left
   debug = false,
 }
@@ -81,8 +82,9 @@ function ns.DB() return db end
 
 ---------------------------------------------------------------------------------------------------
 -- The rule. s: { kind = "item"|"money"|"currency"|"none", quality, quantity, price (per item; nil if
--- not cached yet), locked, quest }. ctx: { minCopper, lootAll = reason or nil }.
--- Returns "loot", "skip" or "wait" (price not known yet), and a reason for the debug line.
+-- not cached yet), maxStack, locked, quest }. ctx: { minCopper, fullStack, lootAll = reason or nil }.
+-- Returns "loot", "skip" or "wait" (price not known yet), a reason for the debug line, and for a skipped
+-- grey what is actually on the corpse (price x quantity).
 
 function ns.Decide(s, ctx)
   if s.kind == "none" then return "skip", "empty" end
@@ -92,8 +94,14 @@ function ns.Decide(s, ctx)
   if s.quality and s.quality > 0 then return "loot", "above grey" end
   if ctx.lootAll then return "loot", ctx.lootAll end
   if s.quality == nil or s.price == nil then return "wait", "not cached yet" end
-  local value = s.price * (s.quantity or 1)
+  local quantity = s.quantity or 1
+  local value = s.price * quantity
   if value >= ctx.minCopper then return "loot", "grey worth " .. value .. "c" end
+  -- Full-stack value: a grey that stacks to 20 fills one bag slot with 20 of them, however few dropped.
+  local stack = ctx.fullStack and s.maxStack or 1
+  if stack > quantity and s.price * stack >= ctx.minCopper then
+    return "loot", "grey worth " .. s.price * stack .. "c as a full stack of " .. stack
+  end
   return "skip", "cheap grey (" .. value .. "c)", value
 end
 
@@ -129,9 +137,9 @@ function ns.ReadSlot(slot)
   if s.kind == "item" then
     local link = GetLootSlotLink(slot)
     if link then
-      local _, _, q, _, _, _, _, _, _, _, price = GetItemInfo(link)
+      local _, _, q, _, _, _, _, maxStack, _, _, price = GetItemInfo(link)
       s.quality = s.quality or q
-      s.price = price
+      s.price, s.maxStack = price, maxStack
       if price == nil and C_Item and C_Item.RequestLoadItemDataByID then
         pcall(C_Item.RequestLoadItemDataByID, link)
       end
@@ -177,7 +185,7 @@ end
 
 local function Pass(final)
   if not state.open or state.blocked then return end
-  local ctx = { minCopper = db.minCopper, lootAll = ns.LootAllReason() }
+  local ctx = { minCopper = db.minCopper, fullStack = db.fullStack, lootAll = ns.LootAllReason() }
   if ctx.lootAll then ns.JournalOnce("acc-lootall-" .. ctx.lootAll:gsub(" ", "-"), true) end
   state.passing = true -- LootSlot can clear a slot right away; Finish waits for the whole pass
   state.waiting, state.left, state.leftValue, state.lockedLeft = 0, 0, 0, 0
@@ -191,6 +199,7 @@ local function Pass(final)
         state.pending[slot] = true
         state.looted = state.looted + 1
         if why:find("^grey worth") then state.worthGreys = state.worthGreys + 1 end
+        if why:find("full stack") then ns.JournalOnce("acc-loot-full-stack", true) end
         LootSlot(slot)
       elseif action == "wait" then
         state.waiting = state.waiting + 1

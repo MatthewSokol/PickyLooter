@@ -88,6 +88,12 @@ OPEN_LOOT({ { id = 100 } })
 EXPECT("3 free slots: cheap grey left", not LOOTED(100))
 END_LOOT()
 db.roomSlots = 0
+db.fullStack = true
+OPEN_LOOT({ { id = 100 }, { id = 106 } })
+EXPECT("full stack: 50c grey that stacks to 20 looted", LOOTED(100))
+EXPECT("full stack: 50c grey that doesn't stack left", not LOOTED(106))
+END_LOOT()
+db.fullStack = false
 
 -- 8. Blocked: stops trying.
 FIRE("ADDON_ACTION_BLOCKED", ADDON_NAME, "LootSlot()")
@@ -96,6 +102,6 @@ EXPECT("after a block: no more LootSlot calls", #STUB_LOOTED == 0)
 END_LOOT()
 
 EXPECT_JOURNAL({ "smoke-login", "smoke-selftest", "acc-loot-worth", "acc-skip-cheap", "acc-autoloot-warn",
-  "acc-lootall-bag-room" })
+  "acc-lootall-bag-room", "acc-loot-full-stack" })
 EXPECT("journal records the block", JOURNAL_SEEN()["acc-loot-unblocked"] == false)
 EXPECT("not registered with Mechanic (not installed)", ns.OnDebug == nil)

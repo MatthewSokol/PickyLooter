@@ -49,6 +49,12 @@ Add("rules.decide", "Each kind of loot gets the right decision", "Rules", functi
   c.eq("grey, price not cached", act({ kind = "item", quality = 0, quantity = 1 }), "wait")
   c.eq("quality not known", act({ kind = "item", price = 500 }), "wait")
   c.eq("minimum 0: any grey", act({ kind = "item", quality = 0, price = 0 }, { minCopper = 0 }), "loot")
+  local full = { minCopper = 100, fullStack = true }
+  c.eq("full stack: 10c x1, stacks to 20", act({ kind = "item", quality = 0, price = 10, quantity = 1, maxStack = 20 }, full), "loot")
+  c.eq("full stack: 10c x1, stacks to 5", act({ kind = "item", quality = 0, price = 10, quantity = 1, maxStack = 5 }, full), "skip")
+  c.eq("full stack: 50c, doesn't stack", act({ kind = "item", quality = 0, price = 50, quantity = 1, maxStack = 1 }, full), "skip")
+  c.eq("full stack: stack size not known", act({ kind = "item", quality = 0, price = 50, quantity = 1 }, full), "skip")
+  c.eq("full stack off: 10c x1, stacks to 20", act({ kind = "item", quality = 0, price = 10, quantity = 1, maxStack = 20 }), "skip")
   c.eq("loot-all reason: cheap grey", act({ kind = "item", quality = 0, price = 1 }, { minCopper = 100, lootAll = "x" }), "loot")
   c.eq("loot-all reason: still not locked", act({ kind = "item", quality = 0, locked = true }, { minCopper = 0, lootAll = "x" }), "skip")
   return c.result("Greys below the minimum stay; everything else is looted")

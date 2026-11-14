@@ -78,7 +78,7 @@ function RUN_TIMERS()
   end
 end
 
--- Items: STUB_ITEMS[id] = { quality, price }; cached = false makes GetItemInfo return nil.
+-- Items: STUB_ITEMS[id] = { quality, price, stack (default 20) }; cached = false makes GetItemInfo return nil.
 STUB_ITEMS = {
   [2589] = { quality = 1, price = 13 },  -- Linen Cloth
   [100] = { quality = 0, price = 50 },   -- cheap grey
@@ -87,12 +87,13 @@ STUB_ITEMS = {
   [103] = { quality = 2, price = 5 },    -- green
   [104] = { quality = 0, price = 0 },    -- grey quest item
   [105] = { quality = 0, price = 500, cached = false }, -- grey not in the item cache yet
+  [106] = { quality = 0, price = 50, stack = 1 },       -- cheap grey that doesn't stack
 }
 GetItemInfo = function(link)
   local id = tonumber(tostring(link):match("item:(%d+)") or link)
   local it = id and STUB_ITEMS[id]
   if not it or it.cached == false then return nil end
-  return "item" .. id, "|Hitem:" .. id .. "|h[item]|h", it.quality, 1, 1, "", "", 20, "", 0, it.price
+  return "item" .. id, "|Hitem:" .. id .. "|h[item]|h", it.quality, 1, 1, "", "", it.stack or 20, "", 0, it.price
 end
 C_Item = { GetItemInfo = GetItemInfo, RequestLoadItemDataByID = function(link) STUB_REQUESTED = link end }
 

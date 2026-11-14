@@ -23,6 +23,7 @@ local function Status()
   local db = ns.DB()
   P("%s. Loots grey stacks worth at least %s; money, quest items and better than grey always.",
     OnOff(db.enabled), ns.Money(db.minCopper))
+  P("Value stackable greys as a full stack: %s.", OnOff(db.fullStack))
   P("Close when only cheap greys are left: %s. Report what's left: %s.", OnOff(db.closeWhenDone), OnOff(db.report))
   P("Bag room: %s. Skinnable corpses: when I skin %s (Skinning %s), with a group skinner %s.",
     db.roomSlots > 0 and ("every grey while " .. db.roomSlots .. " bag slots are free") or OnOff(false),
@@ -39,12 +40,12 @@ local function SetBlizzardAutoLoot(on)
 end
 ns.SetBlizzardAutoLoot = SetBlizzardAutoLoot
 
-local TOGGLES = { on = "enabled", close = "closeWhenDone", report = "report", skin = "skinSelf",
+local TOGGLES = { on = "enabled", stack = "fullStack", close = "closeWhenDone", report = "report", skin = "skinSelf",
   party = "skinParty", debug = "debug" }
 
 local function Help()
   P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
-  P("|cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
+  P("|cffffd200stack on||off|r (value greys as a full stack) · |cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
   P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
   P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200config|r · |cffffd200debug|r · |cffffd200test|r")
 end
@@ -146,7 +147,8 @@ local function BuildPanel()
   Box(panel, 120, minLabel, 6, -6, function() return MoneyText(ns.DB().minCopper) end, function(t)
     local c = ns.ParseMoney(t); if c then ns.DB().minCopper = c end; return c
   end)
-  local close = Check(panel, "Close the loot window when only cheap greys are left", "closeWhenDone", minLabel, -32)
+  local full = Check(panel, "Value stackable greys as a full stack (what one bag slot holds), however few dropped", "fullStack", minLabel, -32)
+  local close = Check(panel, "Close the loot window when only cheap greys are left", "closeWhenDone", full)
   local report = Check(panel, "Say in chat how many cheap greys were left", "report", close)
 
   local roomLabel = Text(panel, "GameFontNormal", "Loot every grey while at least this many bag slots are free (0 = off):", report, 0, -10)
