@@ -7,6 +7,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 ## Next
 
 - [ ] **`settings` subcommand:** add `settings` alongside `config`/`options` on both aliases (`/picky`, `/pickylooter`; `PickyLooter/Options.lua` ~line 71), plus the standing smoke row (wow-mod-dev 1.6.0 standard, ui.md §3; patch)
+- [ ] **Second way to test a decision:** `/picky test` is the only trigger; add Shift + right-click on a loot slot printing its decision, or a Test button in the panel (wow-mod-dev 1.7.0 two-triggers rule, ui.md §4; patch)
 
 ## Later
 
