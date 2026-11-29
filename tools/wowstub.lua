@@ -38,11 +38,28 @@ local function stub(name)
   end })
 end
 
+-- Dropdowns: STUB_DROPDOWNS[name] = frame; DROPDOWN_CHOICES(name) runs its menu and returns the buttons.
+STUB_DROPDOWNS = {}
+UIDropDownMenu_SetWidth = function() end
+UIDropDownMenu_Initialize = function(dd, fn) rawset(dd, "__init", fn) end
+UIDropDownMenu_CreateInfo = function() return {} end
+local ddButtons
+UIDropDownMenu_AddButton = function(info) ddButtons[#ddButtons + 1] = info end
+UIDropDownMenu_SetText = function(dd, t) rawset(dd, "__text", t) end
+CloseDropDownMenus = function() end
+function DROPDOWN_CHOICES(name)
+  ddButtons = {}
+  local dd = STUB_DROPDOWNS[name]
+  rawget(dd, "__init")(dd, 1)
+  return ddButtons, rawget(dd, "__text")
+end
+
 function CreateFrame(kind, name, parent, template)
   local f = stub(name or kind)
   frames[#frames + 1] = f
   if name then _G[name] = f end
   if template == "UICheckButtonTemplate" then rawset(f, "Text", stub((name or kind) .. ".Text")) end
+  if template == "UIDropDownMenuTemplate" then STUB_DROPDOWNS[name or kind] = f end
   return f
 end
 
@@ -186,7 +203,8 @@ WorldFrame = CreateFrame("Frame", "WorldFrame")
 GetCoinTextureString = function(c) return c .. "c" end
 debugprofilestop = function() return 0 end
 time = os.time
-C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and "test" or nil end }
+STUB_VERSION = "test" -- a dev build
+C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and STUB_VERSION or nil end }
 
 -- Globals PickyLooter checks for on purpose; reading them while they're nil is fine.
 local OPTIONAL = { LibStub = true, PickyLooterDB = true, InterfaceOptions_AddCategory = true,

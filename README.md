@@ -37,7 +37,8 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 | `/picky skin on` / `off` | Loot every grey from skinnable corpses when you know Skinning (default on) |
 | `/picky party on` / `off` | Same, while you're in a group with a skinner (the game doesn't show others' professions, so you say so) |
 | `/picky autoloot on` / `off` | Blizzard's Auto Loot setting |
-| `/picky debug` | Print a line per loot slot with the decision and why |
+| `/picky log off` / `basic` / `verbose` | Chat logging (default off; also a dropdown in the settings). Basic adds a line when a window is closed on cheap greys; verbose adds a line per loot slot with the decision and why |
+| `/picky debug` | Switch verbose logging on, and back to your previous level |
 | `/picky test` | Run the self-tests (they never loot or change settings); the panel's **Run self-tests** button does the same |
 
 A corpse counts as skinnable when its tooltip says "Skinnable". When the corpse can't be read (you

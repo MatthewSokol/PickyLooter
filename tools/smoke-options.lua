@@ -70,7 +70,7 @@ local before = #STUB_CHAT
 CALL("Run self-tests button", ns.testButton:GetScript("OnClick"))
 EXPECT("Run self-tests button runs them", CHAT_SINCE(before):find("passed") ~= nil)
 SLASH("debug")
-EXPECT("debug toggles on", db.debug == true)
+EXPECT("debug switches verbose on", db.chatLog == "verbose")
 SLASH("debug")
 SLASH("test")
 EXPECT("debug lines kept", #ns.debugBuffer > 0)

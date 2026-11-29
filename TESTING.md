@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 1 change, 32 rows
+Waiting since the last release (none yet): 1 change, 33 rows
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -18,7 +18,7 @@ Waiting since the last release (none yet): 1 change, 32 rows
 
 </details>
 
-<details open><summary><strong>2.1 Stage 2: <code>_forever_</code> smoke</strong> · 0 / 7</summary>
+<details open><summary><strong>2.1 Stage 2: <code>_forever_</code> smoke</strong> · 0 / 8</summary>
 
 - [ ] 2.1.1 `wow-env snapshot pre-smoke --client forever` `auto executed · game closed`
 - [ ] 2.1.2 Clean install: `wow-env profile clean --addon PickyLooter`, install, restart the game. No Lua errors (`smoke-login`, `smoke-selftest`) `auto validated`
@@ -26,7 +26,8 @@ Waiting since the last release (none yet): 1 change, 32 rows
 - [ ] 2.1.4 No other addons: `wow-env profile only PickyLooter !BugGrabber BugSack`. `/picky test` passes (`smoke-selftest`) `auto validated`
 - [ ] 2.1.5 Bare command and help: `/picky` shows the status, `/picky help` (or `?`) lists the commands, an unknown word gets one line. `/picky settings` and `/picky options` open the panel, and so does `/pickylooter settings`
 - [ ] 2.1.6 Self-tests, both ways: `/picky test` and the panel's **Run self-tests** button each print the results (`smoke-selftest`) `auto validated`
-- [ ] 2.1.7 `wow-env restore --client forever` `auto executed · after you say the pass is done`
+- [ ] 2.1.7 Chat logging: a fresh install is at off. `/picky log basic` and the settings dropdown agree, the dropdown ticks the current level and each choice has a tooltip, and `/reload` keeps the choice. Basic shows a line when a window closes on cheap greys; verbose adds one per slot
+- [ ] 2.1.8 `wow-env restore --client forever` `auto executed · after you say the pass is done`
 
 </details>
 

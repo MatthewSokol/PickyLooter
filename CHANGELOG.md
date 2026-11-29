@@ -10,4 +10,5 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Full-stack option (`/picky stack on`): value a stackable grey by what a full bag slot of it is worth, however few dropped.
 - `/picky settings` and `/picky options` open the settings (`config` still works), on both commands; `/picky help` lists the commands, and an unknown word gets a one-line hint.
 - A **Run self-tests** button in the settings, alongside `/picky test`.
+- Chat logging levels (off, basic, verbose) with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
 - Skinner option: loot every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
