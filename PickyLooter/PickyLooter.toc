@@ -5,7 +5,7 @@
 ## Version: @project-version@
 ## OptionalDeps: !Mechanic
 ## SavedVariables: PickyLooterDB
-## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## IconTexture: Interface\AddOns\PickyLooter\Media\Logo
 ## Category: Loot
 ## X-License: MIT
 
