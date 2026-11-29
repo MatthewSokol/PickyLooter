@@ -8,7 +8,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 - [ ] **Listing images:** a default logo is in `docs/logo.png` (replace it if you like); three or four screenshots and a 5 to 15 second GIF, in game with every name hidden (paths in `docs/listing.md`); needs the in-game test first (wow-mod-seo; none)
 - [ ] **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
-- [ ] **TOC ids and website:** `## X-Curse-Project-ID` once the project exists, `## X-Website` once there's a public page (wow-mod-seo; none)
+- [ ] **TOC website:** `## X-Website` once there's a public page (wow-mod-seo; none)
 
 
 ## Later

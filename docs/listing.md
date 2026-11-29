@@ -1,6 +1,6 @@
 # Listing: PickyLooter
 
-Draft for the CurseForge page (and Wago or WoWInterface later). Nothing here is published: create the project yourself, then fill in the project ids. Before the first upload: in-game screenshots with every name hidden, a logo, and a check of these keywords against the sites' current results.
+Draft for the CurseForge page (and Wago or WoWInterface later). The CurseForge project exists (1840675), with no file yet. Before the first upload: in-game screenshots with every name hidden, a logo, and a check of these keywords against the sites' current results.
 
 ## Name
 PickyLooter (Grey Loot Filter)
@@ -18,7 +18,7 @@ Forever, Classic Era
 ## CurseForge
 main: Bags & Inventory
 additional: Miscellaneous
-project-id:
+project-id: 1840675
 
 ## Wago
 category: Bags & Inventory

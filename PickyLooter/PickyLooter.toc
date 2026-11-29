@@ -8,6 +8,7 @@
 ## IconTexture: Interface\AddOns\PickyLooter\Media\Logo
 ## Category: Loot
 ## X-License: MIT
+## X-Curse-Project-ID: 1840675
 
 Core.lua
 Skinner.lua
