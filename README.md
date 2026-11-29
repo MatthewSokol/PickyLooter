@@ -24,7 +24,7 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 
 ## Options
 
-`/picky` shows the status. Esc → Options → AddOns → PickyLooter (or `/picky config`) has the same settings.
+`/picky` shows the status, and `/picky help` lists the commands. Esc → Options → AddOns → PickyLooter (or `/picky settings`, `/picky options`) has the same settings. `/pickylooter` works the same.
 
 | Command | What it does |
 |---|---|
