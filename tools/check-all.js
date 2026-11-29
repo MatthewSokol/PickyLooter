@@ -67,7 +67,7 @@ if (staticOnly) {
 
 // 5. No debug output left switched on, no stray print debugging
 const src = files.filter((f) => f.endsWith(".lua")).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
-/db\.debug\s*=\s*true/.test(src) ? fail("Debug off by default") : pass("Debug off by default");
+/db\.debug\s*=\s*true|^\s*chatLog\s*=\s*"(basic|verbose)"/m.test(src) ? fail("Debug off by default") : pass("Debug off by default");
 
 // Report
 let failed = 0, warned = 0;

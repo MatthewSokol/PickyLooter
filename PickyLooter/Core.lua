@@ -17,8 +17,8 @@ ns.DEFAULTS = {
   roomSlots = 0,          -- loot every grey while this many bag slots are free (0 = off)
   fullStack = false,      -- value a stackable grey as a full stack (what one bag slot holds)
   report = false,         -- one chat line per corpse with what was left
-  debug = false,
 }
+-- Chat logging (db.chatLog: off, basic or verbose) is saved only when the player picks one: off until then.
 
 local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
 local SLOT = Enum and Enum.LootSlotType or { None = 0, Item = 1, Money = 2, Currency = 3 }
@@ -34,16 +34,45 @@ function ns.Print(msg, ...)
   DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99PickyLooter|r: " .. msg)
 end
 
--- The last 200 debug lines are always kept (Mechanic's console shows them); /picky debug prints them.
+-- Chat logging: ns.Log("basic", ...) for routine lines, ns.Log("verbose", ...) for why each slot was looted
+-- or left. Feature output, warnings and command replies use ns.Print and always show. Every log line is
+-- kept (the last 200) and goes to Mechanic's console, whatever the chat level.
+local LEVEL = { off = 0, basic = 1, verbose = 2 }
+ns.CHAT_LEVELS = { "off", "basic", "verbose" }
+local Meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+
+-- Only a clean release tag (1.2.0 or v1.2.0) is a release; describe output, hashes, @project-version@... are dev.
+function ns.IsDevBuild(version)
+  if version == nil then version = Meta and Meta(ADDON, "Version") or "" end
+  return tostring(version):match("^v?%d+%.%d+%.%d+$") == nil
+end
+function ns.ChatLevel() return db and LEVEL[db.chatLog] and db.chatLog or "off" end
+function ns.ChatLevelsOffered() return ns.IsDevBuild() or ns.ChatLevel() == "verbose" end -- show Verbose?
+function ns.SetChatLevel(level) if LEVEL[level] then db.chatLog = level end end
+-- /picky debug: verbose on, then back to the level saved before it (never to the default).
+function ns.ToggleVerbose()
+  if db.chatLog == "verbose" then db.chatLog = db.chatLogBefore or "basic"
+  else db.chatLogBefore, db.chatLog = db.chatLog, "verbose" end
+end
+-- Once: an existing install on a dev build with no saved choice keeps basic; an old debug = true becomes
+-- verbose. A fresh install (no saved data at ADDON_LOADED) starts at off.
+function ns.MigrateChatLevel(fresh)
+  if db.chatLogMigrated then return end
+  if db.chatLog == nil and db.debug == true then db.chatLog = "verbose"
+  elseif db.chatLog == nil and not fresh and ns.IsDevBuild() then db.chatLog = "basic" end
+  db.debug, db.chatLogMigrated = nil, true
+end
+
 ns.debugBuffer = {}
-function ns.Dbg(msg, ...)
+function ns.Log(level, msg, ...)
   if select("#", ...) > 0 then msg = msg:format(...) end
   local buf = ns.debugBuffer
   buf[#buf + 1] = msg
   if #buf > 200 then table.remove(buf, 1) end
   if ns.OnDebug then ns.OnDebug(msg) end
-  if db and db.debug then ns.Print("|cff888888[debug]|r %s", msg) end
+  if LEVEL[ns.ChatLevel()] >= LEVEL[level] then ns.Print("|cff888888%s|r", msg) end
 end
+function ns.Dbg(msg, ...) return ns.Log("verbose", msg, ...) end
 
 -- Test journal: release checklist steps proven in game, stamped with this build's version. Counts and
 -- kinds only, never item, character or player names. tools/release-check.js reads it.
@@ -177,7 +206,7 @@ local function Finish()
     ns.JournalOnce("acc-skip-cheap", true, state.left .. " left")
     if db.report then ns.Print("Left %d cheap grey stack(s) (%s).", state.left, ns.Money(state.leftValue)) end
     if db.closeWhenDone and state.lockedLeft == 0 then
-      ns.Dbg("Only cheap greys left: closing the loot window")
+      ns.Log("basic", "Only cheap greys left: closed the loot window.")
       CloseLoot()
     end
   end
@@ -245,9 +274,11 @@ ns.RegisterEvents(ev, { "ADDON_LOADED", "PLAYER_LOGIN", "LOOT_READY", "LOOT_OPEN
   "LOOT_CLOSED", "GET_ITEM_INFO_RECEIVED", "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN" })
 ev:SetScript("OnEvent", function(_, event, a1)
   if event == "ADDON_LOADED" and a1 == ADDON then
+    local fresh = PickyLooterDB == nil
     PickyLooterDB = PickyLooterDB or {}
     db = PickyLooterDB
     for k, v in pairs(ns.DEFAULTS) do if db[k] == nil then db[k] = v end end
+    ns.MigrateChatLevel(fresh)
   elseif event == "PLAYER_LOGIN" then
     ns.Journal("smoke-login", true, next(ns.missingEvents) and "missing events" or "all events")
     if GetCVarBool("autoLootDefault") and db.enabled then

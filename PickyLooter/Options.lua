@@ -28,6 +28,7 @@ local function Status()
   P("Bag room: %s. Skinnable corpses: when I skin %s (Skinning %s), with a group skinner %s.",
     db.roomSlots > 0 and ("every grey while " .. db.roomSlots .. " bag slots are free") or OnOff(false),
     OnOff(db.skinSelf), ns.KnowsSkinning() and "known" or "not known", OnOff(db.skinParty))
+  P("Chat logging: %s.", ns.ChatLevel())
   P("Blizzard Auto Loot: %s%s", OnOff(GetCVarBool("autoLootDefault")),
     GetCVarBool("autoLootDefault") and " (it takes everything first: /picky autoloot off)" or " (good: PickyLooter auto-loots)")
 end
@@ -41,13 +42,13 @@ end
 ns.SetBlizzardAutoLoot = SetBlizzardAutoLoot
 
 local TOGGLES = { on = "enabled", stack = "fullStack", close = "closeWhenDone", report = "report", skin = "skinSelf",
-  party = "skinParty", debug = "debug" }
+  party = "skinParty" }
 
 local function Help()
   P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
   P("|cffffd200stack on||off|r (value greys as a full stack) · |cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
   P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
-  P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200debug|r · |cffffd200test|r")
+  P("|cffffd200log off||basic||verbose|r (chat logging) · |cffffd200debug|r (verbose on/off) · |cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200test|r")
   P("|cffffd200/picky settings|r (or |cffffd200options|r) opens the settings. |cffffd200/picky|r alone shows the status.")
 end
 
@@ -71,6 +72,12 @@ function ns.Slash(msg)
     return SetBlizzardAutoLoot(rest == "on")
   elseif cmd == "settings" or cmd == "options" or cmd == "config" then
     return ns.OpenSettings()
+  elseif cmd == "log" then
+    if rest == "" then return P("Chat logging: %s (|cffffd200/picky log off||basic||verbose|r).", ns.ChatLevel()) end
+    if not (rest == "off" or rest == "basic" or rest == "verbose") then return P("Chat logging is off, basic or verbose.") end
+    ns.SetChatLevel(rest); P("Chat logging: %s.", ns.ChatLevel())
+  elseif cmd == "debug" then
+    ns.ToggleVerbose(); P("Chat logging: %s.", ns.ChatLevel())
   elseif cmd == "test" then
     return ns.RunTests()
   elseif TOGGLES[cmd] then
@@ -125,6 +132,30 @@ local function Box(parent, width, anchor, x, y, get, set)
   return eb
 end
 
+-- A dropdown of choices() = { { value, text, tip } }, ticked at cur(); picking one calls set(value).
+local function ChoiceDropDown(name, parent, width, choices, cur, set)
+  local dd = CreateFrame("Frame", name, parent, "UIDropDownMenuTemplate")
+  UIDropDownMenu_SetWidth(dd, width)
+  local function TextOf(v) for _, c in ipairs(choices()) do if c.value == v then return c.text end end return v end
+  UIDropDownMenu_Initialize(dd, function(_, level)
+    for _, c in ipairs(choices()) do
+      local info = UIDropDownMenu_CreateInfo()
+      info.text, info.arg1, info.checked = c.text, c.value, cur() == c.value
+      info.tooltipTitle, info.tooltipText, info.tooltipOnButton = c.text, c.tip, true
+      info.func = function(_, v) set(v); CloseDropDownMenus(); UIDropDownMenu_SetText(dd, TextOf(cur())) end
+      UIDropDownMenu_AddButton(info, level)
+    end
+  end)
+  refreshers[#refreshers + 1] = function() UIDropDownMenu_SetText(dd, TextOf(cur())) end
+  return dd
+end
+
+local LOG_CHOICES = {
+  { value = "off", text = "Off", tip = "No log lines in chat. Results, warnings and command replies still show." },
+  { value = "basic", text = "Basic", tip = "Also a line when PickyLooter closes a loot window it left cheap greys in." },
+  { value = "verbose", text = "Verbose", tip = "Also one line per loot slot: looted or left, and why." },
+}
+
 local function MoneyText(c)
   local g, s, k = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
   local parts = {}
@@ -174,6 +205,13 @@ local function BuildPanel()
   testBtn:SetText("Run self-tests")
   testBtn:SetScript("OnClick", function() ns.RunTests() end)
   ns.testButton = testBtn
+
+  local logLabel = Text(panel, "GameFontNormal", "Chat logging:", testBtn, 0, -14)
+  ns.logDropDown = ChoiceDropDown("PickyLooterLogDropDown", panel, 120, function()
+    if ns.ChatLevelsOffered() then return LOG_CHOICES end
+    return { LOG_CHOICES[1], LOG_CHOICES[2] }
+  end, ns.ChatLevel, function(v) ns.SetChatLevel(v) end)
+  ns.logDropDown:SetPoint("TOPLEFT", logLabel, "BOTTOMLEFT", -16, -4)
 
   refreshers[#refreshers + 1] = function()
     local blizz = GetCVarBool("autoLootDefault")

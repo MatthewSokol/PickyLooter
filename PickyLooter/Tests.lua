@@ -60,6 +60,17 @@ Add("rules.decide", "Each kind of loot gets the right decision", "Rules", functi
   return c.result("Greys below the minimum stay; everything else is looted")
 end)
 
+Add("rules.chatlog", "Chat logging levels and release detection", "Rules", function()
+  local c, dev = Checker(), ns.IsDevBuild
+  c.eq("1.2.0 is a release", dev("1.2.0"), false)
+  c.eq("v1.2.0 is a release", dev("v1.2.0"), false)
+  for _, v in ipairs({ "v1.2.0-3-gabc1234", "v1.2.0-dirty", "abc1234", "candidate/v1.2.0", "dev", "", "@project-version@" }) do
+    c.eq(v == "" and "empty version is dev" or (v .. " is dev"), dev(v), true)
+  end
+  c.eq("current level is a known one", ns.ChatLevel() == "off" or ns.ChatLevel() == "basic" or ns.ChatLevel() == "verbose", true)
+  return c.result("Levels and release detection are right")
+end)
+
 Add("rules.money", "Money amounts parse and print", "Rules", function()
   local c, M = Checker(), ns.ParseMoney
   for text, want in pairs({ ["1g 2s 3c"] = 10203, ["1g50s"] = 15000, ["75s"] = 7500, ["20c"] = 20, ["150"] = 150,
@@ -85,6 +96,7 @@ Add("client.api", "Loot API this addon calls exists", "Client", function()
   c.eq("GetItemInfo", type((C_Item and C_Item.GetItemInfo) or GetItemInfo), "function")
   c.eq("C_Container.GetContainerNumFreeSlots", type(C_Container and C_Container.GetContainerNumFreeSlots), "function")
   c.eq("C_Timer.After", type(C_Timer and C_Timer.After), "function")
+  c.eq("UIDropDownMenu_Initialize", type(UIDropDownMenu_Initialize), "function")
   if not (Enum and Enum.LootSlotType) then c.warn("Enum.LootSlotType", "missing: using 0-3") end
   if not UNIT_SKINNABLE_LEATHER then c.warn("UNIT_SKINNABLE_LEATHER", "missing: every corpse counts as skinnable") end
   if not (IsPlayerSpell or IsSpellKnown or GetSkillLineInfo) then c.warn("Skinning detection", "no API: skinSelf can't work") end
