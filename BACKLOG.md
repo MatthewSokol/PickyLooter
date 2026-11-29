@@ -6,7 +6,10 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Next
 
-- [ ] **README "What makes PickyLooter different":** a prominent section of true, checked bullets that compare features only (wow-mod-seo 0.2.0; none)
+- [ ] **Listing images:** a 400x400 logo, three or four screenshots and a 5 to 15 second GIF, in game with every name hidden (paths in `docs/listing.md`); needs the in-game test first (wow-mod-seo; none)
+- [ ] **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
+- [ ] **TOC ids and website:** `## X-Curse-Project-ID` once the project exists, `## X-Website` once there's a public page (wow-mod-seo; none)
+
 
 ## Later
 
@@ -15,6 +18,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Done
 
+- [x] **README "What makes PickyLooter different":** a prominent section of true, checked bullets that compare features only (wow-mod-seo 0.2.0; none)
 - [x] **Chat logging levels:** off, basic, verbose, set with a panel dropdown (and `/picky log off|basic|verbose`). Defaults to off on every build; a saved basic or verbose is never reset or overwritten. Replaces the `debug` on/off switch; it limits logging only, feature output and warnings always show (wow-mod-dev 1.13.0, ui.md §5; minor)
 - [x] **Second way to run the self-tests:** a Run self-tests button in the panel, alongside `/picky test` (wow-mod-dev 1.7.0 two-triggers rule, ui.md §4; patch)
 - [x] **`settings` subcommand:** add `settings` alongside `config`/`options` on both aliases (`/picky`, `/pickylooter`; `PickyLooter/Options.lua` ~line 71), plus the standing smoke row (wow-mod-dev 1.6.0 standard, ui.md §3; patch)

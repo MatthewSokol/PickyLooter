@@ -1,6 +1,6 @@
 ## Interface: 16001, 11509
-## Title: PickyLooter
-## Notes: Auto-loots everything except grey stacks worth less than a minimum you set (vendor price x stack size).
+## Title: PickyLooter (Grey Loot Filter)
+## Notes: Auto-loots everything except grey items worth less than your minimum, judged by the stack's vendor value. (Forever and Classic Era)
 ## Author: MatthewSokol
 ## Version: @project-version@
 ## OptionalDeps: !Mechanic
