@@ -5,8 +5,18 @@ EXPECT("settings panel registered", STUB_CATEGORY and STUB_CATEGORY.name == "Pic
 local ok, _, failed = ns.RunTests()
 EXPECT("self-tests pass", ok, failed .. " failed")
 
+local n = #STUB_CHAT
 SLASH("")
+EXPECT("bare /picky shows the status", CHAT_SINCE(n):find("Loots grey stacks") ~= nil)
+n = #STUB_CHAT
 SLASH("help")
+EXPECT("/picky help lists commands and names settings", CHAT_SINCE(n):find("/picky settings") ~= nil)
+n = #STUB_CHAT
+SLASH("?")
+EXPECT("/picky ? is help", CHAT_SINCE(n):find("/picky settings") ~= nil)
+n = #STUB_CHAT
+SLASH("banana")
+EXPECT("unknown word: one line", #STUB_CHAT == n + 1 and STUB_CHAT[#STUB_CHAT]:find("Unknown command 'banana'") ~= nil)
 SLASH("off")
 EXPECT("/picky off", db.enabled == false)
 OPEN_LOOT({ { id = 101 } })
@@ -47,8 +57,14 @@ EXPECT("/picky autoloot on sets Blizzard's setting", STUB_CVARS.autoLootDefault 
 SLASH("autoloot off")
 EXPECT("/picky autoloot off", STUB_CVARS.autoLootDefault == "0")
 
-SLASH("config")
-EXPECT("/picky config opens the panel", STUB_OPENED == 42)
+for _, word in ipairs({ "settings", "options", "config" }) do
+  STUB_OPENED = nil
+  SLASH(word)
+  EXPECT("/picky " .. word .. " opens the panel", STUB_OPENED == 42)
+  STUB_OPENED = nil
+  CALL("/pickylooter " .. word, SlashCmdList.PICKYLOOTER, word)
+  EXPECT("/pickylooter " .. word .. " opens the panel", STUB_OPENED == 42)
+end
 CALL("panel OnShow", STUB_CATEGORY.panel:GetScript("OnShow"))
 SLASH("debug")
 EXPECT("debug toggles on", db.debug == true)

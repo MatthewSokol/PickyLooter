@@ -178,7 +178,9 @@ Settings = {
 }
 
 SlashCmdList = {}
-DEFAULT_CHAT_FRAME = { AddMessage = function(_, msg) print("[chat] " .. msg) end }
+STUB_CHAT = {}
+DEFAULT_CHAT_FRAME = { AddMessage = function(_, msg) STUB_CHAT[#STUB_CHAT + 1] = msg; print("[chat] " .. msg) end }
+function CHAT_SINCE(n) return table.concat(STUB_CHAT, " / ", n + 1) end
 UIParent = CreateFrame("Frame", "UIParent")
 WorldFrame = CreateFrame("Frame", "WorldFrame")
 GetCoinTextureString = function(c) return c .. "c" end

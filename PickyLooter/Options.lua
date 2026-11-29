@@ -47,14 +47,15 @@ local function Help()
   P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
   P("|cffffd200stack on||off|r (value greys as a full stack) · |cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
   P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
-  P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200config|r · |cffffd200debug|r · |cffffd200test|r")
+  P("|cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200debug|r · |cffffd200test|r")
+  P("|cffffd200/picky settings|r (or |cffffd200options|r) opens the settings. |cffffd200/picky|r alone shows the status.")
 end
 
 function ns.Slash(msg)
   local db = ns.DB()
   local cmd, rest = (msg or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
   if cmd == "" or cmd == "status" then return Status() end
-  if cmd == "help" then return Help() end
+  if cmd == "help" or cmd == "?" then return Help() end
   if cmd == "on" or cmd == "off" then
     db.enabled = cmd == "on"; P("PickyLooter is %s.", OnOff(db.enabled))
   elseif cmd == "min" then
@@ -68,7 +69,7 @@ function ns.Slash(msg)
     P(n > 0 and ("Every grey is looted while %d bag slots are free."):format(n) or "Bag-room rule is off.")
   elseif cmd == "autoloot" and (rest == "on" or rest == "off") then
     return SetBlizzardAutoLoot(rest == "on")
-  elseif cmd == "config" or cmd == "options" then
+  elseif cmd == "settings" or cmd == "options" or cmd == "config" then
     return ns.OpenSettings()
   elseif cmd == "test" then
     return ns.RunTests()
@@ -77,7 +78,7 @@ function ns.Slash(msg)
     if rest == "on" then db[key] = true elseif rest == "off" then db[key] = false else db[key] = not db[key] end
     P("%s: %s", cmd, OnOff(db[key]))
   else
-    return Help()
+    return P("Unknown command '%s': |cffffd200/picky help|r lists them.", cmd)
   end
   if ns.RefreshPanel then ns.RefreshPanel() end
 end
