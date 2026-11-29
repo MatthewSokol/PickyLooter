@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-11-29
+
 ### Added
 - Auto-loot everything except grey stacks worth less than a minimum (vendor price × stack size, default 1 silver). Money, quest items and anything better than grey are always looted; the window closes when only cheap greys are left.
 - `/picky` commands and a settings panel: on/off, the minimum (gold, silver, copper), closing the window, a chat report, and a bag-room rule. PickyLooter never changes Blizzard's Auto Loot: while it's on, PickyLooter waits and says so once per session.
@@ -12,3 +14,4 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - A **Run self-tests** button in the settings, alongside `/picky test`.
 - Chat logging levels (off, basic, verbose) with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
 - Skinner option: loot every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
+
