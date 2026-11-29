@@ -260,8 +260,8 @@ local function OnLootReady(autoLootArg)
     if GetCVarBool("autoLootDefault") and not ns.warnedAutoLoot then
       ns.warnedAutoLoot = true
       ns.JournalOnce("acc-autoloot-warn", true)
-      ns.Print("Blizzard's Auto Loot is on, so it loots everything before PickyLooter can choose. " ..
-        "Type |cffffd200/picky autoloot off|r (or use the button in the settings) to let PickyLooter auto-loot instead.")
+      ns.Print("Blizzard's Auto Loot is on and takes everything first, so PickyLooter isn't filtering. " ..
+        "To let it choose, turn Auto Loot off in the game's options (Controls). This shows once per session.")
     end
     return
   end
@@ -281,10 +281,6 @@ ev:SetScript("OnEvent", function(_, event, a1)
     ns.MigrateChatLevel(fresh)
   elseif event == "PLAYER_LOGIN" then
     ns.Journal("smoke-login", true, next(ns.missingEvents) and "missing events" or "all events")
-    if GetCVarBool("autoLootDefault") and db.enabled then
-      ns.Print("Blizzard's Auto Loot is on and takes cheap greys too. |cffffd200/picky autoloot off|r hands auto-looting to PickyLooter.")
-      ns.warnedAutoLoot = true
-    end
   elseif not db then
     return
   elseif event == "LOOT_READY" or event == "LOOT_OPENED" then

@@ -37,8 +37,8 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.1 Loot greys by stack value, options, skinner (#1, #2, #3)</strong> · 0 / 19</summary>
 
-- [ ] 2.2.1.1 With Blizzard Auto Loot on, login says so once and points at `/picky autoloot off` (`acc-autoloot-warn`) `auto validated`
-- [ ] 2.2.1.2 `/picky autoloot off` turns Blizzard Auto Loot off (Interface → Controls shows it), and nothing changes it without you asking
+- [ ] 2.2.1.1 With Blizzard Auto Loot on, the first loot of the session says PickyLooter isn't filtering, once (`acc-autoloot-warn`) `auto validated`
+- [ ] 2.2.1.2 Turning Auto Loot off in the game's options lets PickyLooter filter; PickyLooter never changes that setting (`/picky autoloot` is an unknown command)
 - [ ] 2.2.1.3 Right-clicking a corpse loots the money, whites, greens and quest items without a click on each slot. No "blocked" message (`acc-loot-unblocked` never appears)
 - [ ] 2.2.1.4 A grey stack worth at least the minimum is looted (`acc-loot-worth`) `auto validated`
 - [ ] 2.2.1.5 A grey stack worth less stays on the corpse, and the window closes (`acc-skip-cheap`) `auto validated`

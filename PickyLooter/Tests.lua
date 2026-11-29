@@ -90,7 +90,7 @@ end)
 Add("client.api", "Loot API this addon calls exists", "Client", function()
   local c = Checker()
   for _, name in ipairs({ "GetNumLootItems", "GetLootSlotType", "GetLootSlotInfo", "GetLootSlotLink", "LootSlot",
-      "CloseLoot", "GetCVarBool", "SetCVar", "IsModifiedClick", "IsInGroup", "UnitExists", "UnitIsDead", "UnitIsPlayer" }) do
+      "CloseLoot", "GetCVarBool", "IsModifiedClick", "IsInGroup", "UnitExists", "UnitIsDead", "UnitIsPlayer" }) do
     c.eq(name, type(_G[name]), "function")
   end
   c.eq("GetItemInfo", type((C_Item and C_Item.GetItemInfo) or GetItemInfo), "function")
@@ -130,7 +130,7 @@ Add("env.settings", "Saved settings are valid", "Environment", function()
   c.eq("minimum is 0 or more", db.minCopper >= 0, true)
   c.eq("room slots is 0 or more", db.roomSlots >= 0, true)
   c.eq("settings panel registered", ns.Category() ~= nil, true)
-  if GetCVarBool("autoLootDefault") then c.warn("Blizzard Auto Loot", "on: it loots everything (/picky autoloot off)") end
+  if GetCVarBool("autoLootDefault") then c.warn("Blizzard Auto Loot", "on: it loots everything first, so PickyLooter waits") end
   return c.result("Settings look right")
 end)
 

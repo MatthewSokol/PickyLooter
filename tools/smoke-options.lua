@@ -52,10 +52,10 @@ SLASH("report on")
 EXPECT("/picky report on", db.report == true)
 SLASH("report off")
 
-SLASH("autoloot on")
-EXPECT("/picky autoloot on sets Blizzard's setting", STUB_CVARS.autoLootDefault == "1")
+local cvar = STUB_CVARS.autoLootDefault
 SLASH("autoloot off")
-EXPECT("/picky autoloot off", STUB_CVARS.autoLootDefault == "0")
+EXPECT("/picky autoloot is gone: Blizzard's setting untouched", STUB_CVARS.autoLootDefault == cvar
+  and STUB_CHAT[#STUB_CHAT]:find("Unknown command") ~= nil)
 
 for _, word in ipairs({ "settings", "options", "config" }) do
   STUB_OPENED = nil

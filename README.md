@@ -12,14 +12,14 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 - **Optionally, by what a full bag slot is worth.** `/picky stack on` counts a stackable grey as a full stack, so cheap greys that stack well still come along.
 - **Cheap greys stay on the corpse,** and the loot window closes for you, instead of your bags filling with junk you'd sell for a copper.
 - **It knows about skinning.** If you skin (or a group member does, when you say so), every grey is looted from skinnable corpses so they can be skinned.
-- **Your settings are yours.** It never changes Blizzard's Auto Loot or any other game setting unless you ask.
+- **Your settings are yours.** It never changes Blizzard's Auto Loot or any other game setting.
 
 ## How it works
 
 - When a loot window opens, PickyLooter reads each slot and loots the ones that qualify.
-- **Blizzard's own Auto Loot must be off.** It loots everything before an addon can choose. PickyLooter
-  never changes that setting by itself: it tells you at login, and `/picky autoloot off` (or the button
-  in the settings) turns it off when you ask. PickyLooter then does the auto-looting.
+- **Turn Blizzard's own Auto Loot off** (the game's options, Controls). It loots everything before an
+  addon can choose, so while it's on PickyLooter does nothing but say so once per session. With it off,
+  PickyLooter does the auto-looting.
 - **Hold Shift** (your Auto Loot key) while looting to take everything the usual way.
 - **Full-stack value (optional):** `/picky stack on` values a stackable grey as a full stack, what one
   bag slot holds, however few dropped. A 5c grey that stacks to 20 then counts as 1s.
@@ -44,7 +44,6 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 | `/picky room 10` / `off` | Loot every grey while at least 10 bag slots are free |
 | `/picky skin on` / `off` | Loot every grey from skinnable corpses when you know Skinning (default on) |
 | `/picky party on` / `off` | Same, while you're in a group with a skinner (the game doesn't show others' professions, so you say so) |
-| `/picky autoloot on` / `off` | Blizzard's Auto Loot setting |
 | `/picky log off` / `basic` / `verbose` | Chat logging (default off; also a dropdown in the settings). Basic adds a line when a window is closed on cheap greys; verbose adds a line per loot slot with the decision and why |
 | `/picky debug` | Switch verbose logging on, and back to your previous level |
 | `/picky test` | Run the self-tests (they never loot or change settings); the panel's **Run self-tests** button does the same |
@@ -52,6 +51,10 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 A corpse counts as skinnable when its tooltip says "Skinnable". When the corpse can't be read (you
 looted it without targeting or hovering it), it counts as skinnable, so a skinner is never left with a
 corpse they can't skin.
+
+## Compatibility
+
+PickyLooter needs Blizzard's Auto Loot off, so it doesn't work alongside fast auto-loot addons that need it on, such as SpeedyAutoLoot: use one or the other.
 
 ## Within the rules
 

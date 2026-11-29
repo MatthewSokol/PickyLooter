@@ -30,16 +30,9 @@ local function Status()
     OnOff(db.skinSelf), ns.KnowsSkinning() and "known" or "not known", OnOff(db.skinParty))
   P("Chat logging: %s.", ns.ChatLevel())
   P("Blizzard Auto Loot: %s%s", OnOff(GetCVarBool("autoLootDefault")),
-    GetCVarBool("autoLootDefault") and " (it takes everything first: /picky autoloot off)" or " (good: PickyLooter auto-loots)")
+    GetCVarBool("autoLootDefault") and " (it takes everything first, so PickyLooter waits; turn it off in the game's options, Controls)"
+    or " (good: PickyLooter auto-loots)")
 end
-
-local function SetBlizzardAutoLoot(on)
-  SetCVar("autoLootDefault", on and "1" or "0")
-  P("Blizzard Auto Loot is now %s.%s", OnOff(on), on and " PickyLooter can't filter while it's on." or
-    " PickyLooter auto-loots for you; hold Shift while looting to take everything.")
-  if ns.RefreshPanel then ns.RefreshPanel() end
-end
-ns.SetBlizzardAutoLoot = SetBlizzardAutoLoot
 
 local TOGGLES = { on = "enabled", stack = "fullStack", close = "closeWhenDone", report = "report", skin = "skinSelf",
   party = "skinParty" }
@@ -48,7 +41,7 @@ local function Help()
   P("|cffffd200/picky|r status · |cffffd200on||off|r · |cffffd200min 1g 2s 3c|r (or 50s, 75c)")
   P("|cffffd200stack on||off|r (value greys as a full stack) · |cffffd200close on||off|r · |cffffd200report on||off|r · |cffffd200room <slots>||off|r")
   P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
-  P("|cffffd200log off||basic||verbose|r (chat logging) · |cffffd200debug|r (verbose on/off) · |cffffd200autoloot on||off|r (Blizzard's setting) · |cffffd200test|r")
+  P("|cffffd200log off||basic||verbose|r (chat logging) · |cffffd200debug|r (verbose on/off) · |cffffd200test|r")
   P("|cffffd200/picky settings|r (or |cffffd200options|r) opens the settings. |cffffd200/picky|r alone shows the status.")
 end
 
@@ -68,8 +61,6 @@ function ns.Slash(msg)
     if not n or n < 0 then return P("Give a number of free bag slots, or off.") end
     db.roomSlots = math.floor(n)
     P(n > 0 and ("Every grey is looted while %d bag slots are free."):format(n) or "Bag-room rule is off.")
-  elseif cmd == "autoloot" and (rest == "on" or rest == "off") then
-    return SetBlizzardAutoLoot(rest == "on")
   elseif cmd == "settings" or cmd == "options" or cmd == "config" then
     return ns.OpenSettings()
   elseif cmd == "log" then
@@ -196,12 +187,9 @@ local function BuildPanel()
 
   local blizzHead = Text(panel, "GameFontNormal", "Blizzard's Auto Loot", partyNote, -26, -14)
   local blizzNote = Text(panel, "GameFontHighlightSmall", "", blizzHead, 0, -4)
-  local btn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-  btn:SetSize(260, 22); btn:SetPoint("TOPLEFT", blizzNote, "BOTTOMLEFT", 0, -6)
-  btn:SetScript("OnClick", function() SetBlizzardAutoLoot(not GetCVarBool("autoLootDefault")) end)
   -- The second way to run the self-tests, besides /picky test (they never loot or change settings).
   local testBtn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-  testBtn:SetSize(160, 22); testBtn:SetPoint("TOPLEFT", btn, "BOTTOMLEFT", 0, -16)
+  testBtn:SetSize(160, 22); testBtn:SetPoint("TOPLEFT", blizzNote, "BOTTOMLEFT", 0, -16)
   testBtn:SetText("Run self-tests")
   testBtn:SetScript("OnClick", function() ns.RunTests() end)
   ns.testButton = testBtn
@@ -215,9 +203,8 @@ local function BuildPanel()
 
   refreshers[#refreshers + 1] = function()
     local blizz = GetCVarBool("autoLootDefault")
-    blizzNote:SetText(blizz and "|cffff8040On:|r it takes everything before PickyLooter can choose, so cheap greys get looted too."
+    blizzNote:SetText(blizz and "|cffff8040On:|r it takes everything first, so PickyLooter waits. Turn Auto Loot off in the game's options (Controls)."
       or "|cff33ff99Off:|r PickyLooter auto-loots for you. Hold Shift while looting to take everything, the usual way.")
-    btn:SetText(blizz and "Turn off Blizzard Auto Loot" or "Turn Blizzard Auto Loot back on")
   end
 
   panel:SetScript("OnShow", function()

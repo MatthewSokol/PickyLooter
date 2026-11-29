@@ -54,8 +54,13 @@ END_LOOT()
 
 -- 6. Blizzard Auto Loot: PickyLooter stands aside (on, or off with Shift held, or the event says so).
 STUB_CVARS.autoLootDefault = "1"
+local n = #STUB_CHAT
 OPEN_LOOT({ { id = 100 } })
 EXPECT("Blizzard Auto Loot on: hands off", #STUB_LOOTED == 0)
+EXPECT("Blizzard Auto Loot on: one chat line", #STUB_CHAT == n + 1 and STUB_CHAT[n + 1]:find("Auto Loot is on") ~= nil)
+END_LOOT()
+OPEN_LOOT({ { id = 100 } })
+EXPECT("only once per session", #STUB_CHAT == n + 1)
 END_LOOT()
 STUB_CVARS.autoLootDefault = "0"; STUB_SHIFT = true
 OPEN_LOOT({ { id = 100 } })

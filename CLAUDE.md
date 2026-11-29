@@ -16,5 +16,6 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 ## Rules
 
 - Looting runs only inside a loot window the player opened, and only while Blizzard's Auto Loot is off for that window. Never confirm bind-on-pickup prompts or rolls for the player, and never loot without an open window.
-- Never change Blizzard's Auto Loot (or any other setting) unless the player asks: `/picky autoloot` or the panel's button.
+- Never change Blizzard's Auto Loot (or any other game setting). While it's on, PickyLooter only says so once per session.
 - If the client ever blocks `LootSlot` (`ADDON_ACTION_BLOCKED`), PickyLooter stops trying for the session. The fallback would be highlighting slots for the player to click: see `BACKLOG.md`.
+- Not compatible with fast auto-loot addons that need Blizzard's Auto Loot on (SpeedyAutoLoot): the README says so.
