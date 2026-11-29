@@ -66,6 +66,9 @@ for _, word in ipairs({ "settings", "options", "config" }) do
   EXPECT("/pickylooter " .. word .. " opens the panel", STUB_OPENED == 42)
 end
 CALL("panel OnShow", STUB_CATEGORY.panel:GetScript("OnShow"))
+local before = #STUB_CHAT
+CALL("Run self-tests button", ns.testButton:GetScript("OnClick"))
+EXPECT("Run self-tests button runs them", CHAT_SINCE(before):find("passed") ~= nil)
 SLASH("debug")
 EXPECT("debug toggles on", db.debug == true)
 SLASH("debug")

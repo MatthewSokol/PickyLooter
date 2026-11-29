@@ -168,6 +168,13 @@ local function BuildPanel()
   local btn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
   btn:SetSize(260, 22); btn:SetPoint("TOPLEFT", blizzNote, "BOTTOMLEFT", 0, -6)
   btn:SetScript("OnClick", function() SetBlizzardAutoLoot(not GetCVarBool("autoLootDefault")) end)
+  -- The second way to run the self-tests, besides /picky test (they never loot or change settings).
+  local testBtn = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+  testBtn:SetSize(160, 22); testBtn:SetPoint("TOPLEFT", btn, "BOTTOMLEFT", 0, -16)
+  testBtn:SetText("Run self-tests")
+  testBtn:SetScript("OnClick", function() ns.RunTests() end)
+  ns.testButton = testBtn
+
   refreshers[#refreshers + 1] = function()
     local blizz = GetCVarBool("autoLootDefault")
     blizzNote:SetText(blizz and "|cffff8040On:|r it takes everything before PickyLooter can choose, so cheap greys get looted too."
