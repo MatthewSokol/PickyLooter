@@ -26,10 +26,15 @@ const fail = (msg) => { failed++; console.log("FAIL  " + msg); };
 const src = path.join(root, "PickyLooter");
 const strip = (s) => s.replace(/\r\n/g, "\n").replace(/^## Version:.*$/m, "");
 let installTime = 0, version = null;
-for (const f of fs.readdirSync(src)) {
+for (const f of fs.readdirSync(src, { recursive: true })) {
   const dst = path.join(installed, f);
   if (!fs.existsSync(dst)) { fail(`installed copy is missing ${f}`); continue; }
+  if (fs.statSync(dst).isDirectory()) continue;
   installTime = Math.max(installTime, fs.statSync(dst).mtimeMs);
+  if (!/\.(lua|toc|xml)$/.test(f)) { // images and other binary files: byte for byte
+    if (!fs.readFileSync(path.join(src, f)).equals(fs.readFileSync(dst))) fail(`installed ${f} differs from the repo`);
+    continue;
+  }
   if (strip(fs.readFileSync(path.join(src, f), "utf8")) !== strip(fs.readFileSync(dst, "utf8"))) fail(`installed ${f} differs from the repo`);
   if (f.endsWith(".toc")) version = (fs.readFileSync(dst, "utf8").match(/^## Version:\s*(.+?)\s*$/m) || [])[1];
 }

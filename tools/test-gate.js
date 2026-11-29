@@ -12,6 +12,10 @@ function fakeWow({ journal, errors = [] }) {
   const addon = path.join(wow, "_forever_", "Interface", "AddOns", "PickyLooter");
   fs.mkdirSync(addon, { recursive: true });
   for (const f of fs.readdirSync(path.join(root, "PickyLooter"))) {
+    if (fs.statSync(path.join(root, "PickyLooter", f)).isDirectory()) { // Media: copied as is (binary)
+      fs.cpSync(path.join(root, "PickyLooter", f), path.join(addon, f), { recursive: true });
+      continue;
+    }
     let text = fs.readFileSync(path.join(root, "PickyLooter", f), "utf8");
     if (f.endsWith(".toc")) text = text.replace("@project-version@", "v9.9.9-test");
     fs.writeFileSync(path.join(addon, f), text);
