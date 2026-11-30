@@ -53,7 +53,7 @@ function ns.SetChatLevel(level) if LEVEL[level] then ns.DB().chatLog = level end
 function ns.ToggleVerbose()
   local db = ns.DB() -- the tour's copy while it runs
   if db.chatLog == "verbose" then db.chatLog = db.chatLogBefore or "basic"
-  else db.chatLogBefore, db.chatLog = db.chatLog, "verbose" end
+  else db.chatLogBefore, db.chatLog = ns.ChatLevel(), "verbose" end -- an unsaved level is off, not unknown
 end
 -- Once: an existing install on a dev build with no saved choice keeps basic; an old debug = true becomes
 -- verbose. A fresh install (no saved data at ADDON_LOADED) starts at off.

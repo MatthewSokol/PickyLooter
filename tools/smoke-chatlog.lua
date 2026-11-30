@@ -46,3 +46,8 @@ EXPECT("current level ticked", choices[2].checked == true and choices[2].tooltip
 CALL("pick Off", choices[1].func, nil, "off")
 local _, text = DROPDOWN_CHOICES("PickyLooterLogDropDown")
 EXPECT("picking Off saves it and shows it", db.chatLog == "off" and text == "Off")
+
+db.chatLog, db.chatLogBefore = nil, nil -- never picked: off
+SLASH("debug")
+SLASH("debug")
+EXPECT("/picky debug twice from an unsaved off: back to off", ns.ChatLevel() == "off")

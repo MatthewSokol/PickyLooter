@@ -11,6 +11,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - **Demo corpse:** the tour's corpse now holds real Classic items (Linen Cloth, Prairie Wolf Heart, Worn Mail Vest, Chipped Boar Tusk, Broken Tooth, Feeble Sword) with their real icons, stack sizes and sell prices.
 
 ### Fixed
+- `/picky debug` switched twice from the default (off) now returns to off, not basic.
 - Ending the demo tour before its last step no longer records a failed tour in the test journal.
 
 ## [0.1.0] - 2026-12-12
