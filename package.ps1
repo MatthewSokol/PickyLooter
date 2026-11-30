@@ -13,12 +13,14 @@ $tag = $null
 if (-not $Version) {
     # git writes to stderr on an untagged commit, which "Stop" would turn into an error
     $ErrorActionPreference = "Continue"
-    $tag = git -C $PSScriptRoot describe --tags --exact-match --match "v[0-9]*" 2>$null
+    # Only a plain vX.Y.Z tag is a release (no candidate/ or pre-release tags)
+    $tag = git -C $PSScriptRoot describe --tags --exact-match --match "v[0-9]*.[0-9]*.[0-9]*" --exclude "*-*" 2>$null
     $ErrorActionPreference = "Stop"
     if (-not $tag) { Write-Error "HEAD has no release tag. Tag the release on main first (git tag vX.Y.Z), or pass -Version for a test build."; exit 1 }
     $Version = $tag -replace "^v", ""
 }
-$tocVersion = if ($tag) { $tag } else { $Version }
+# The TOC gets the plain X.Y.Z (versions are X.Y.Z only)
+$tocVersion = $Version
 
 $dist = Join-Path $PSScriptRoot "dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
