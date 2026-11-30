@@ -1,16 +1,19 @@
 # Release: a pushed vX.Y.Z tag on main builds the zip with package.ps1, checks it and uploads it to CurseForge,
-# listed as CF_RELEASE_TYPE (a repository variable; beta by default). A Release promotes that same file and needs
-# your go-ahead. Run it by hand (Actions > Release > Run workflow, or gh workflow run release.yml) for a dry run:
-# a test build, checked, and the CurseForge token and game version checked; nothing is uploaded.
+# listed as CF_RELEASE_TYPE (a repository variable; beta by default). Then it makes a GitHub release for the tag
+# (a prerelease unless CF_RELEASE_TYPE is release) with the zip and a "CurseForge file: <id>" line, which
+# promote.yml reads to turn that Beta into a Release, with your go-ahead.
+# Run it by hand (Actions > Release > Run workflow, or gh workflow run release.yml) for a dry run: a test build,
+# checked, and the CurseForge token and game version checked; nothing is uploaded.
 # Only one uploader: CurseForge's GitHub packaging webhook must not be connected to this repo.
+# Names (addon folder, zip, display name) come from tools/addon.json.
 name: Release
 # A branch push that changes the release files is a dry run too (a manual run needs the workflow on main first).
 on:
   push:
     tags: ["v[0-9]*"]
     branches: ["**"]
-    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/changelog-section.js",
-      "tools/release-summary.sh", "tools/verify-zip.ps1", "package.ps1"]
+    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/check-zip.js", "tools/changelog-section.js",
+      "tools/release-summary.sh", "tools/verify-zip.ps1", "tools/addon.json", "package.ps1"]
   workflow_dispatch:
     inputs:
       version:
@@ -18,7 +21,7 @@ on:
         required: false
         default: ""
 permissions:
-  contents: read
+  contents: write # the GitHub release that keeps the CurseForge file id
 concurrency: release
 jobs:
   release:
@@ -32,7 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Version
+      - name: Version and names
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$GITHUB_REF_NAME is not a plain vX.Y.Z tag"; exit 1; }
@@ -43,6 +46,8 @@ jobs:
             echo "DRY=--dry-run" >> "$GITHUB_ENV"
           fi
           echo "VERSION=$v" >> "$GITHUB_ENV"
+          echo "ADDON=$(node -p 'require("./tools/addon.json").folder')" >> "$GITHUB_ENV"
+          echo "TITLE=$(node -p 'require("./tools/addon.json").displayName')" >> "$GITHUB_ENV"
       - run: npm --prefix tools ci --no-audit --no-fund
       - run: node tools/check-all.js
       - run: node tools/test-gate.js
@@ -51,15 +56,15 @@ jobs:
         run: if ($env:GITHUB_REF_TYPE -eq 'tag') { ./package.ps1 } else { ./package.ps1 -Version $env:VERSION }
       - name: Check the zip
         shell: pwsh
-        run: ./tools/verify-zip.ps1 "dist/PickyLooter-$env:VERSION.zip"
-      - name: List the zip
-        run: unzip -l "dist/PickyLooter-$VERSION.zip"
-      - run: node tools/changelog-section.js "$VERSION" > "dist/PickyLooter-$VERSION-changelog.md"
+        run: ./tools/verify-zip.ps1 "dist/$env:ADDON-$env:VERSION.zip"
+      - run: node tools/check-zip.js "dist/$ADDON-$VERSION.zip" --version "$VERSION"
+      - run: node tools/changelog-section.js "$VERSION" > "dist/$ADDON-$VERSION-changelog.md"
       - uses: actions/upload-artifact@v4
         with:
-          name: PickyLooter-${{ env.VERSION }}
-          path: dist/PickyLooter-*
+          name: ${{ env.ADDON }}-${{ env.VERSION }}
+          path: dist/${{ env.ADDON }}-*
       - name: Upload to CurseForge
+        id: upload
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
@@ -67,8 +72,19 @@ jobs:
           CF_GAME_VERSION_ID: ${{ vars.CF_GAME_VERSION_ID }}
           CF_RELEASE_TYPE: ${{ vars.CF_RELEASE_TYPE }}
         run: >-
-          node tools/cf-upload.js "dist/PickyLooter-$VERSION.zip" --version "$VERSION"
-          --changelog "dist/PickyLooter-$VERSION-changelog.md" $DRY
+          node tools/cf-upload.js "dist/$ADDON-$VERSION.zip" --version "$VERSION"
+          --changelog "dist/$ADDON-$VERSION-changelog.md" $DRY
+      - name: GitHub release with the CurseForge file id
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE_ID: ${{ steps.upload.outputs.file_id }}
+          CF_RELEASE_TYPE: ${{ vars.CF_RELEASE_TYPE }}
+        run: |
+          { cat "dist/$ADDON-$VERSION-changelog.md"; echo; echo "CurseForge file: $FILE_ID"; } > dist/github-release.md
+          pre=--prerelease; [ "${CF_RELEASE_TYPE:-beta}" = release ] && pre=
+          gh release create "$GITHUB_REF_NAME" "dist/$ADDON-$VERSION.zip" --title "$TITLE $VERSION" --notes-file dist/github-release.md $pre
+          echo "CurseForge file: $FILE_ID (kept in the $GITHUB_REF_NAME GitHub release for promote.yml)" >> "$GITHUB_STEP_SUMMARY"
       - name: What's left for you
         if: github.ref_type == 'tag'
         env:

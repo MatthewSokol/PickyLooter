@@ -1,0 +1,66 @@
+<!-- Generated from README.md by tools/cf-description.js: paste everything below this line into CurseForge
+     (project 1840675, Description, Markdown). Regenerate after a README change; don't edit by hand. -->
+
+A loot filter for greys: auto-loot everything **except grey (Poor) stacks worth less than a minimum you set**. A grey stack is
+looted when its vendor value (sell price × stack size) is at or above the minimum; cheaper greys stay on
+the corpse. Money, currency, quest items and anything better than grey are always looted.
+
+For WoW Forever (interface 16001) and Classic Era (11509).
+
+## What makes PickyLooter different
+
+- **It judges greys by money, not just by quality.** A grey is looted when its stack's vendor value (sell price × stack size) reaches the minimum you set in gold, silver and copper.
+- **Optionally, by what a full bag slot is worth.** `/picky stack on` counts a stackable grey as a full stack, so cheap greys that stack well still come along.
+- **Cheap greys stay on the corpse,** and the loot window closes for you, instead of your bags filling with junk you'd sell for a copper.
+- **It knows about skinning.** If you skin (or a group member does, when you say so), every grey is looted from skinnable corpses so they can be skinned.
+- **Your settings are yours.** It never changes Blizzard's Auto Loot or any other game setting.
+
+## How it works
+
+- When a loot window opens, PickyLooter reads each slot and loots the ones that qualify.
+- **Turn Blizzard's own Auto Loot off** (the game's options, Controls). It loots everything before an
+  addon can choose, so while it's on PickyLooter does nothing but say so once per session. With it off,
+  PickyLooter does the auto-looting.
+- **Hold Shift** (your Auto Loot key) while looting to take everything the usual way.
+- **Full-stack value (optional):** `/picky stack on` values a stackable grey as a full stack, what one
+  bag slot holds, however few dropped. A 5c grey that stacks to 20 then counts as 1s.
+- When only cheap greys are left, the loot window closes (optional), so the rest stays on the corpse.
+- Locked slots (group rolls, loot that isn't yours) are left alone, and so are bind-on-pickup prompts:
+  you still confirm those yourself.
+- If an item's price isn't in the client's cache yet, PickyLooter waits up to a second for it. If the
+  price never arrives, the item is looted, so nothing worth keeping is lost.
+- Fishing and other loot windows follow the same rules.
+
+## Options
+
+`/picky` shows the status, and `/picky help` lists the commands. Esc → Options → AddOns → PickyLooter (or `/picky settings`, `/picky options`) has the same settings. `/pickylooter` works the same.
+
+| Command | What it does |
+|---|---|
+| `/picky on` / `off` | Turn PickyLooter on or off |
+| `/picky min 1g 2s 3c` | The minimum grey stack value (`50s`, `75c`, or a bare number of copper) |
+| `/picky stack on` / `off` | Value stackable greys as a full stack (price × max stack size) instead of what dropped (default off) |
+| `/picky close on` / `off` | Close the loot window when only cheap greys are left (default on) |
+| `/picky report on` / `off` | One chat line per corpse saying how many cheap greys were left |
+| `/picky room 10` / `off` | Loot every grey while at least 10 bag slots are free |
+| `/picky skin on` / `off` | Loot every grey from skinnable corpses when you know Skinning (default on) |
+| `/picky party on` / `off` | Same, while you're in a group with a skinner (the game doesn't show others' professions, so you say so) |
+| `/picky log off` / `basic` / `verbose` | Chat logging (default off; also a dropdown in the settings). Basic adds a line when a window is closed on cheap greys; verbose adds a line per loot slot with the decision and why |
+| `/picky debug` | Switch verbose logging on, and back to your previous level |
+| `/picky test` | Run the self-tests (they never loot or change settings); the panel's **Run self-tests** button does the same |
+
+A corpse counts as skinnable when its tooltip says "Skinnable". When the corpse can't be read (you
+looted it without targeting or hovering it), it counts as skinnable, so a skinner is never left with a
+corpse they can't skin.
+
+## Compatibility
+
+PickyLooter needs Blizzard's Auto Loot off, so it doesn't work alongside fast auto-loot addons that need it on, such as SpeedyAutoLoot: use one or the other.
+
+## Within the rules
+
+PickyLooter only loots inside a loot window you opened yourself, one slot at a time, the way the game's own Auto Loot does. It never opens corpses, confirms bind-on-pickup prompts, rolls on group loot, or acts when you aren't looting.
+
+## License
+
+MIT

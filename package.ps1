@@ -44,6 +44,12 @@ try {
         $out = $entry.Open()
         try { $out.Write($bytes, 0, $bytes.Length) } finally { $out.Dispose() }
     }
+    # The license travels with the addon (tools/check-zip.js requires PickyLooter/LICENSE)
+    $lic = $zip.CreateEntry("PickyLooter/LICENSE", [System.IO.Compression.CompressionLevel]::Optimal)
+    $lic.LastWriteTime = $stamp
+    $licBytes = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot "LICENSE"))
+    $out = $lic.Open()
+    try { $out.Write($licBytes, 0, $licBytes.Length) } finally { $out.Dispose() }
 } finally { $zip.Dispose() }
 
 Write-Host "Built $zipPath ($($files.Count) files, version $tocVersion)"

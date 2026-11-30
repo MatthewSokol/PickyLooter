@@ -9,13 +9,14 @@
 // --dry-run checks the token and the game versions and uploads nothing; before the CF_API_KEY secret exists it
 // says so and passes, so a dry run on a branch isn't red while the secret is pending.
 const fs = require("fs"), path = require("path");
+const A = require("./addon.json"); // folder, displayName, repo
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const fail = (m) => { console.error("cf-upload: " + m); process.exit(1); };
 const zip = args[0], version = opt("--version"), changelog = opt("--changelog"), dry = args.includes("--dry-run");
 if (!zip || !fs.existsSync(zip) || !version || !changelog || !fs.existsSync(changelog))
   fail("usage: node tools/cf-upload.js <zip> --version x.y.z --changelog <md> [--dry-run]");
-const toc = fs.readFileSync(path.join(__dirname, "..", "PickyLooter", "PickyLooter.toc"), "utf8");
+const toc = fs.readFileSync(path.join(__dirname, "..", A.folder, A.folder + ".toc"), "utf8");
 const project = (process.env.CF_PROJECT_ID || "").trim() || (toc.match(/^## X-Curse-Project-ID:\s*(\d+)/m) || [])[1];
 if (!project) fail("no project id: add ## X-Curse-Project-ID to the TOC, or set the CF_PROJECT_ID variable");
 const token = process.env.CF_API_KEY;
@@ -61,7 +62,7 @@ async function gameVersions() {
   const ids = await gameVersions();
   const metadata = {
     changelog: fs.readFileSync(changelog, "utf8"), changelogType: "markdown",
-    displayName: `PickyLooter ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
+    displayName: `${A.displayName} ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
     gameVersions: ids, releaseType,
   };
   console.log(`Project ${project}, game version ids ${ids.join(", ")}, as ${releaseType}: ${metadata.displayName}, ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
@@ -72,5 +73,9 @@ async function gameVersions() {
   const r = await fetch(`${API}/projects/${project}/upload-file`, { method: "POST", headers, body: form });
   const body = await r.text();
   if (!r.ok) fail(`upload: ${r.status} ${body.slice(0, 500)}`);
-  console.log(`Uploaded as ${releaseType}, file id ${JSON.parse(body).id}. CurseForge reviews it before players get it.`);
+  const fileId = JSON.parse(body).id;
+  console.log(`Uploaded as ${releaseType}, file id ${fileId}. CurseForge reviews it before players get it.`);
+  // CurseForge's upload API can't list a project's files, so keep the id: the workflow puts it in the GitHub
+  // release, where promote.yml finds it
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `file_id=${fileId}\n`);
 })().catch((e) => fail(e.stack || String(e)));
