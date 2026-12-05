@@ -1,4 +1,4 @@
-// Tests tools/release-check.js against a fake WoW folder: one green case and four that must fail.
+// Tests tools/release-check.js against a fake WoW folder: two green cases and four that must fail.
 //   node tools/test-gate.js
 const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
 
@@ -7,7 +7,7 @@ const now = Math.floor(Date.now() / 1000);
 const pad = (n) => String(n).padStart(2, "0");
 const bgTime = (d) => `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
-function fakeWow({ journal, errors = [] }) {
+function fakeWow({ journal, errors = [], futureFiles = false }) {
   const wow = fs.mkdtempSync(path.join(os.tmpdir(), "pickylooter-gate-"));
   const addon = path.join(wow, "_forever_", "Interface", "AddOns", "PickyLooter");
   fs.mkdirSync(addon, { recursive: true });
@@ -19,6 +19,8 @@ function fakeWow({ journal, errors = [] }) {
     let text = fs.readFileSync(path.join(root, "PickyLooter", f), "utf8");
     if (f.endsWith(".toc")) text = text.replace("@project-version@", "v9.9.9-test");
     fs.writeFileSync(path.join(addon, f), text);
+    // Like a zip install: modified times from the zip, hours in the future
+    if (futureFiles) fs.utimesSync(path.join(addon, f), now + 8 * 3600, now + 8 * 3600);
   }
   const sv = path.join(wow, "_forever_", "WTF", "Account", "ACCOUNT1", "SavedVariables");
   fs.mkdirSync(sv, { recursive: true });
@@ -33,6 +35,7 @@ const good = [{ step: "smoke-login" }, { step: "smoke-selftest" }, { step: "acc-
 const otherError = { message: "Interface/AddOns/OtherAddon/x.lua:1: oops", stack: "Interface/AddOns/OtherAddon/x.lua:1" };
 const cases = [
   ["green: journal for this build, only other addons' errors", { journal: good, errors: [otherError] }, 0],
+  ["green: zip install with modified times hours ahead", { journal: good, futureFiles: true }, 0],
   ["red: journal only from an older version", { journal: good.map((e) => ({ ...e, v: "v1.0.0" })) }, 1],
   ["red: journal written before the install", { journal: good.map((e) => ({ ...e, t: now - 3600 })) }, 1],
   ["red: self-test failed", { journal: [{ step: "smoke-login" }, { step: "smoke-selftest", ok: false }] }, 1],

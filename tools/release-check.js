@@ -29,8 +29,11 @@ let installTime = 0, version = null;
 for (const f of fs.readdirSync(src, { recursive: true })) {
   const dst = path.join(installed, f);
   if (!fs.existsSync(dst)) { fail(`installed copy is missing ${f}`); continue; }
-  if (fs.statSync(dst).isDirectory()) continue;
-  installTime = Math.max(installTime, fs.statSync(dst).mtimeMs);
+  const st = fs.statSync(dst);
+  if (st.isDirectory()) continue;
+  // When the file was installed: its creation time. A zip install keeps the zip's modified times, stored as local
+  // time with no zone, so 00:00 UTC dates can unpack hours in the future.
+  installTime = Math.max(installTime, st.birthtimeMs || st.mtimeMs);
   if (!/\.(lua|toc|xml)$/.test(f)) { // images and other binary files: byte for byte
     if (!fs.readFileSync(path.join(src, f)).equals(fs.readFileSync(dst))) fail(`installed ${f} differs from the repo`);
     continue;
@@ -38,6 +41,7 @@ for (const f of fs.readdirSync(src, { recursive: true })) {
   if (strip(fs.readFileSync(path.join(src, f), "utf8")) !== strip(fs.readFileSync(dst, "utf8"))) fail(`installed ${f} differs from the repo`);
   if (f.endsWith(".toc")) version = (fs.readFileSync(dst, "utf8").match(/^## Version:\s*(.+?)\s*$/m) || [])[1];
 }
+installTime = Math.min(installTime, Date.now()); // never in the future
 if (!failed) pass(`installed copy matches the repo (version ${version})`);
 
 // SavedVariables files are Lua; run them in a VM and hand the named global back as JSON.
