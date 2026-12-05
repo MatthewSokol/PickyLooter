@@ -8,6 +8,7 @@
 // has the required steps, ok, for the installed version and written after the install; BugGrabber saved no
 // PickyLooter errors since the install. Account folder names are masked in the output.
 const fs = require("fs"), path = require("path");
+const { fileInstallTime } = require("./install-time");
 const { lua, lauxlib, lualib, to_luastring } = require("fengari");
 
 const args = process.argv.slice(2);
@@ -31,9 +32,7 @@ for (const f of fs.readdirSync(src, { recursive: true })) {
   if (!fs.existsSync(dst)) { fail(`installed copy is missing ${f}`); continue; }
   const st = fs.statSync(dst);
   if (st.isDirectory()) continue;
-  // When the file was installed: its creation time. A zip install keeps the zip's modified times, stored as local
-  // time with no zone, so 00:00 UTC dates can unpack hours in the future.
-  installTime = Math.max(installTime, st.birthtimeMs || st.mtimeMs);
+  installTime = Math.max(installTime, fileInstallTime(st)); // creation or modified time, never in the future
   if (!/\.(lua|toc|xml)$/.test(f)) { // images and other binary files: byte for byte
     if (!fs.readFileSync(path.join(src, f)).equals(fs.readFileSync(dst))) fail(`installed ${f} differs from the repo`);
     continue;

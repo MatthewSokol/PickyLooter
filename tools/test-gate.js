@@ -1,4 +1,4 @@
-// Tests tools/release-check.js against a fake WoW folder: two green cases and four that must fail.
+// Tests tools/release-check.js against a fake WoW folder: two green cases and four that must fail, plus the install-time rule on its own.
 //   node tools/test-gate.js
 const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
 
@@ -53,5 +53,20 @@ for (const [name, setup, want] of cases) {
   if (!ok) console.log(r.stdout + r.stderr);
   fs.rmSync(wow, { recursive: true, force: true });
 }
-console.log(`\n${cases.length} gate cases, ${failed} failure(s)`);
+// The install time of one file, from stats a real file system can't be made to show here (Windows keeps an old
+// creation time when an install overwrites a file; a zip install brings modified times from the future).
+const { fileInstallTime } = require("./install-time");
+const t = Date.now(), day = 86400000;
+const timeCases = [
+  ["overwrite install: old creation time, fresh modified time", { birthtimeMs: t - 30 * day, mtimeMs: t - 10000 }, t - 10000],
+  ["zip install: modified time hours ahead", { birthtimeMs: t - 10000, mtimeMs: t + 8 * 3600000 }, t - 10000],
+  ["fresh install", { birthtimeMs: t - 10000, mtimeMs: t - 12000 }, t - 10000],
+  ["no creation time on this file system", { birthtimeMs: 0, mtimeMs: t - 10000 }, t - 10000],
+];
+for (const [name, st, want] of timeCases) {
+  const got = fileInstallTime(st, t), ok = got === want;
+  if (!ok) failed++;
+  console.log(`${ok ? "ok  " : "FAIL"}  install time, ${name}${ok ? "" : ` (got ${got - t} ms from now, want ${want - t})`}`);
+}
+console.log(`\n${cases.length + timeCases.length} gate cases, ${failed} failure(s)`);
 process.exit(failed ? 1 : 0);
