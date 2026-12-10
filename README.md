@@ -64,6 +64,23 @@ PickyLooter needs Blizzard's Auto Loot off, so it doesn't work alongside fast au
 
 PickyLooter only loots inside a loot window you opened yourself, one slot at a time, the way the game's own Auto Loot does. It never opens corpses, confirms bind-on-pickup prompts, rolls on group loot, or acts when you aren't looting.
 
+<!-- feature-status:start -->
+## Feature status
+
+### In Alpha
+
+In the Alpha version: untested, for testers only. Set the addon's release type to Alpha to get it.
+
+- **Picky looting:** loots everything except grey stacks worth less than a minimum (vendor price × stack size, default 1 silver). Money, quest items and anything better than grey are always looted; the window closes when only cheap greys are left.
+- **Settings panel and `/picky` commands:** on/off, the minimum (gold, silver, copper), closing the window, a chat report, and a bag-room rule. PickyLooter never changes Blizzard's Auto Loot: while it's on, PickyLooter waits and says so once per session.
+- **Full-stack value** (`/picky stack on`): values a stackable grey by what a full bag slot of it is worth, however few dropped.
+- **Easy commands:** `/picky settings` and `/picky options` open the settings (`config` still works); `/picky help` lists the commands, and an unknown word gets a one-line hint.
+- **Self-tests:** a Run self-tests button in the settings, alongside `/picky test`.
+- **Chat logging levels** (off, basic, verbose), with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
+- **Skinner option:** loots every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
+
+<!-- feature-status:end -->
+
 ## Developer notes
 
 [Mechanic](https://github.com/Falkicon/Mechanic) is optional: with it, the self-tests show in its Tests
