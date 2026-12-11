@@ -1,7 +1,7 @@
 ## Interface: 16001, 11509
 ## Title: PickyLooter (Grey Loot Filter)
 ## Notes: Auto-loots everything except grey items worth less than your minimum, judged by the stack's vendor value. (Forever and Classic Era)
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## OptionalDeps: !Mechanic
 ## SavedVariables: PickyLooterDB
