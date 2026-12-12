@@ -46,11 +46,12 @@ function ns.IsDevBuild(version)
   if version == nil then version = Meta and Meta(ADDON, "Version") or "" end
   return tostring(version):match("^v?%d+%.%d+%.%d+$") == nil
 end
-function ns.ChatLevel() return db and LEVEL[db.chatLog] and db.chatLog or "off" end
+function ns.ChatLevel() local d = ns.DB(); return d and LEVEL[d.chatLog] and d.chatLog or "off" end
 function ns.ChatLevelsOffered() return ns.IsDevBuild() or ns.ChatLevel() == "verbose" end -- show Verbose?
-function ns.SetChatLevel(level) if LEVEL[level] then db.chatLog = level end end
+function ns.SetChatLevel(level) if LEVEL[level] then ns.DB().chatLog = level end end
 -- /picky debug: verbose on, then back to the level saved before it (never to the default).
 function ns.ToggleVerbose()
+  local db = ns.DB() -- the tour's copy while it runs
   if db.chatLog == "verbose" then db.chatLog = db.chatLogBefore or "basic"
   else db.chatLogBefore, db.chatLog = db.chatLog, "verbose" end
 end
@@ -78,7 +79,7 @@ function ns.Dbg(msg, ...) return ns.Log("verbose", msg, ...) end
 -- kinds only, never item, character or player names. tools/release-check.js reads it.
 local GetMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
 function ns.Journal(step, ok, info)
-  if not (db and step) then return end
+  if not (db and step) or ns.demo then return end -- the tour never writes saved data
   db.journal = db.journal or {}
   local j = db.journal
   j[#j + 1] = { t = time(), v = GetMetadata and GetMetadata(ADDON, "Version") or "?", step = step,
@@ -107,7 +108,24 @@ function ns.RegisterEvents(frame, events)
   end
 end
 
-function ns.DB() return db end
+-- The settings everything reads: while the tour runs (Demo.lua), its in-memory copy, so nothing is saved.
+function ns.DB() return ns.demo and ns.demo.db or db end
+
+-- The guard: while the tour runs, PickyLooter takes nothing from a loot window and closes none. Pass and
+-- Finish, where every LootSlot and CloseLoot starts, ask it first. quiet: don't say so in chat.
+function ns.DemoBlocks(quiet)
+  if not ns.demo then return false end
+  if not quiet then
+    ns.Print("Not in demo mode: auto-looting is paused during the tour. Loot by hand, or end it with " ..
+      "|cffffd200/picky demo off|r.")
+  end
+  return true
+end
+
+-- The chat report after a corpse (the tour shows the same line).
+function ns.ReportLine(count, value)
+  return ("Left %d cheap grey stack(s) (%s)."):format(count, ns.Money(value))
+end
 
 ---------------------------------------------------------------------------------------------------
 -- The rule. s: { kind = "item"|"money"|"currency"|"none", quality, quantity, price (per item; nil if
@@ -199,12 +217,13 @@ local function PendingCount()
 end
 
 local function Finish()
+  if ns.DemoBlocks(true) then return end
   if state.done or state.passing or state.waiting > 0 or PendingCount() > 0 then return end
   state.done = true
   if state.worthGreys > 0 then ns.JournalOnce("acc-loot-worth", true, state.worthGreys .. " grey stack(s)") end
   if state.left > 0 then
     ns.JournalOnce("acc-skip-cheap", true, state.left .. " left")
-    if db.report then ns.Print("Left %d cheap grey stack(s) (%s).", state.left, ns.Money(state.leftValue)) end
+    if db.report then ns.Print(ns.ReportLine(state.left, state.leftValue)) end
     if db.closeWhenDone and state.lockedLeft == 0 then
       ns.Log("basic", "Only cheap greys left: closed the loot window.")
       CloseLoot()
@@ -214,6 +233,7 @@ end
 
 local function Pass(final)
   if not state.open or state.blocked then return end
+  if ns.DemoBlocks(final) then return end
   local ctx = { minCopper = db.minCopper, fullStack = db.fullStack, lootAll = ns.LootAllReason() }
   if ctx.lootAll then ns.JournalOnce("acc-lootall-" .. ctx.lootAll:gsub(" ", "-"), true) end
   state.passing = true -- LootSlot can clear a slot right away; Finish waits for the whole pass
@@ -277,6 +297,7 @@ ev:SetScript("OnEvent", function(_, event, a1)
     local fresh = PickyLooterDB == nil
     PickyLooterDB = PickyLooterDB or {}
     db = PickyLooterDB
+    ns.freshInstall = fresh -- WhatsNew.lua: the Welcome popup on a fresh install
     for k, v in pairs(ns.DEFAULTS) do if db[k] == nil then db[k] = v end end
     ns.MigrateChatLevel(fresh)
   elseif event == "PLAYER_LOGIN" then

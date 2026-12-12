@@ -13,5 +13,10 @@
 Core.lua
 Skinner.lua
 Options.lua
+WhatsNew.lua
+Demo.lua
 Tests.lua
 Mechanic.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@

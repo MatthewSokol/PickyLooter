@@ -84,6 +84,44 @@ Add("rules.money", "Money amounts parse and print", "Rules", function()
   return c.result("Gold, silver and copper all work")
 end)
 
+-- The tour's guard: while ns.demo is set (in memory only, put back at once), nothing is looted or closed
+-- and the settings everything reads are the tour's copy, never the saved ones.
+Add("rules.demo", "The tour never loots or touches saved settings", "Rules", function()
+  local c, was = Checker(), ns.demo
+  local saved = PickyLooterDB
+  c.eq("off: the guard lets looting run", was == nil and ns.DemoBlocks(true) or false, false)
+  local copy = { minCopper = 1 }
+  ns.demo = { db = copy }
+  local blocks, reads = ns.DemoBlocks(true), ns.DB()
+  ns.demo = was
+  c.eq("on: the guard refuses looting", blocks, true)
+  c.eq("on: settings read from the tour's copy", reads == copy and reads ~= saved, true)
+  local rows = ns.DemoJudge({ minCopper = 100 })
+  local looted, left = 0, 0
+  for _, r in ipairs(rows) do if r.action == "loot" then looted = looted + 1 else left = left + 1 end end
+  c.eq("made-up corpse at 1s: looted", looted, 5)
+  c.eq("made-up corpse at 1s: left", left, 2)
+  c.eq("made-up corpse, full stack: left", select(2, ns.DemoJudge({ minCopper = 100, fullStack = true })), 1)
+  c.eq("made-up corpse, bag room: left", select(2, ns.DemoJudge({ minCopper = 100 }, "bag room")), 0)
+  return c.result("The tour can't loot or save")
+end)
+
+Add("rules.whatsnew", "What's new highlights are well formed", "Rules", function()
+  local c, prev = Checker(), nil
+  for i, e in ipairs(ns.WhatsNew) do
+    c.eq("entry " .. i .. " version is X.Y.Z", tostring(e.v):match("^%d+%.%d+%.%d+$") ~= nil, true)
+    if prev then c.eq(e.v .. " older than " .. prev, ns.VersionNewer(prev, e.v), true) end
+    for j, line in ipairs(e) do c.eq(e.v .. " line " .. j .. " fits (90)", #line <= 90, true) end
+    prev = e.v
+  end
+  local running = ns.RunningVersion()
+  c.eq("newest not newer than this build", ns.VersionNewer(ns.WhatsNew[1].v, running), false)
+  c.eq("1.2.0 newer than 1.1.9", ns.VersionNewer("1.2.0", "1.1.9"), true)
+  c.eq("1.10.0 newer than 1.9.0", ns.VersionNewer("1.10.0", "1.9.0"), true)
+  c.eq("same is not newer", ns.VersionNewer("1.2.0", "1.2.0"), false)
+  return c.result("Highlights are in order")
+end)
+
 ---------------------------------------------------------------------------------------------------
 -- Client: what this game version has
 

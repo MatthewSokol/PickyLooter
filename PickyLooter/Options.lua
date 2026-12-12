@@ -21,6 +21,7 @@ local function OnOff(v) return v and "|cff33ff99on|r" or "|cffff4040off|r" end
 
 local function Status()
   local db = ns.DB()
+  if ns.demo then P("|cffff3333DEMO:|r the tour's made-up settings (|cffffd200/picky demo off|r ends it).") end
   P("%s. Loots grey stacks worth at least %s; money, quest items and better than grey always.",
     OnOff(db.enabled), ns.Money(db.minCopper))
   P("Value stackable greys as a full stack: %s.", OnOff(db.fullStack))
@@ -43,6 +44,7 @@ local function Help()
   P("|cffffd200skin on||off|r (you skin) · |cffffd200party on||off|r (a group member skins)")
   P("|cffffd200log off||basic||verbose|r (chat logging) · |cffffd200debug|r (verbose on/off) · |cffffd200test|r")
   P("|cffffd200/picky settings|r (or |cffffd200options|r) opens the settings. |cffffd200/picky|r alone shows the status.")
+  P("|cffffd200demo|r a two-minute tour of every feature · |cffffd200whatsnew|r what's new in this version")
 end
 
 function ns.Slash(msg)
@@ -50,6 +52,8 @@ function ns.Slash(msg)
   local cmd, rest = (msg or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
   if cmd == "" or cmd == "status" then return Status() end
   if cmd == "help" or cmd == "?" then return Help() end
+  if cmd == "demo" then return ns.DemoCommand(rest) end
+  if cmd == "whatsnew" then return ns.WhatsNewCommand() end
   if cmd == "on" or cmd == "off" then
     db.enabled = cmd == "on"; P("PickyLooter is %s.", OnOff(db.enabled))
   elseif cmd == "min" then
@@ -164,6 +168,11 @@ local function BuildPanel()
   local intro = Text(panel, "GameFontHighlightSmall", "Auto-loots everything except grey stacks worth less than " ..
     "the minimum below (vendor price x stack size). Money, quest items and anything better than grey are always looted.",
     title, 0, -8)
+  -- The DEMO marker while the tour shows made-up settings here (hidden only in dev screenshot mode).
+  local mark = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  mark:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, -16)
+  mark:SetText("|cffff3333DEMO|r"); mark:Hide()
+  refreshers[#refreshers + 1] = function() mark:SetShown(ns.demo ~= nil and not ns.demoShots) end
 
   local on = Check(panel, "Enabled", "enabled", intro, -8)
   local minLabel = Text(panel, "GameFontNormal", "Minimum grey stack value (like 1g 2s 3c, 50s or 75c; press Enter):", on, 0, -10)
