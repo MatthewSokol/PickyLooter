@@ -15,6 +15,7 @@ ignore:
   - install.ps1
   - package.ps1
   - .luacheckrc
+  - PickyLooter/DemoShots.lua
 
 manual-changelog:
   filename: CHANGELOG.md

@@ -28,7 +28,13 @@ $zipPath = Join-Path $dist "PickyLooter-$Version.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 $stamp = [DateTimeOffset]::new([DateTime]::UtcNow.Date, [TimeSpan]::Zero)
-$files = @(Get-ChildItem $src -Recurse -File)
+# Dev-only files sit in the TOC's #@do-not-package@ block (the BigWigs packager drops it the same way):
+# leave them out of the zip and drop the block from the TOC.
+$devBlock = '(?s)#@do-not-package@.*?#@end-do-not-package@\r?\n?'
+$tocText = [IO.File]::ReadAllText((Join-Path $src "PickyLooter.toc"))
+$devFiles = @([regex]::Matches($tocText, $devBlock) | ForEach-Object { $_.Value -split "`r?`n" } |
+    ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
+$files = @(Get-ChildItem $src -Recurse -File | Where-Object { $devFiles -notcontains $_.Name })
 $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($f in $files) {
@@ -37,7 +43,7 @@ try {
         $entry.LastWriteTime = $stamp
         if ($f.Extension -eq ".toc") {
             # fill the version token, keeping the file's bytes otherwise
-            $bytes = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText($f.FullName).Replace("@project-version@", $tocVersion))
+            $bytes = [Text.Encoding]::UTF8.GetBytes(([regex]::Replace([IO.File]::ReadAllText($f.FullName), $devBlock, "")).Replace("@project-version@", $tocVersion))
         } else {
             $bytes = [IO.File]::ReadAllBytes($f.FullName)
         }

@@ -27,12 +27,15 @@ try {
         $ver = ([regex]::Match($toc, '(?m)^## Version:\s*(.+?)\s*$')).Groups[1].Value
         Check ($ver -and $ver -ne "@project-version@") "TOC version filled in ($ver)" "still @project-version@"
         $listed = @($toc -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
+        Check ($toc -notmatch 'do-not-package|DemoShots') "TOC has no dev-only block" "#@do-not-package@ or DemoShots.lua still listed"
         $missing = @($listed | Where-Object { $names -notcontains "PickyLooter/$_" })
         Check ($missing.Count -eq 0) "every TOC file in the zip ($($listed -join ', '))" ($missing -join ", ")
     }
 
     $dev = @($names | Where-Object { $_ -match '/(tools|docs|dist|\.devroutine)/|CLAUDE\.md|BACKLOG\.md|TESTING\.md|RELEASING\.md|\.ps1$|\.luacheckrc|\.pkgmeta' })
     Check ($dev.Count -eq 0) "no dev files" ($dev -join ", ")
+    $shots = @($names | Where-Object { $_ -match 'DemoShots' })
+    Check ($shots.Count -eq 0) "no demo screenshot mode (dev only)" ($shots -join ", ")
     $timed = @($z.Entries | Where-Object { $_.LastWriteTime.TimeOfDay.TotalSeconds -ne 0 -and $_.LastWriteTime.UtcDateTime.TimeOfDay.TotalSeconds -ne 0 })
     Check ($timed.Count -eq 0) "entries dated 00:00" (($timed | ForEach-Object { $_.FullName }) -join ", ")
 } finally { $z.Dispose() }

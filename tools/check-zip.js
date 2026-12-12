@@ -36,6 +36,8 @@ try {
   walk(addon, "");
   const dev = all.filter((f) => /^(tools|docs|dist|\.devroutine)\//.test(f) || /\.(ps1|md|js|json)$/i.test(f) || /^\./.test(f));
   if (dev.length) problems.push("dev files: " + dev.join(", "));
+  // The demo's screenshot mode is dev only: players never see a demo without its DEMO marker.
+  if (all.some((f) => /DemoShots/.test(f)) || /do-not-package|DemoShots/.test(toc)) problems.push("demo screenshot mode (dev only) shipped");
   console.log(`${zip}: ${all.length} files, version ${version}`);
 } catch (e) {
   problems.push(e.message);
