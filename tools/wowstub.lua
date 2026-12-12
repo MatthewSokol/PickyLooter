@@ -5,7 +5,7 @@
 -- loading, so the stub does the same. Check an event exists before adding it here.
 KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, LOOT_READY = true, LOOT_OPENED = true,
   LOOT_SLOT_CLEARED = true, LOOT_CLOSED = true, GET_ITEM_INFO_RECEIVED = true, ADDON_ACTION_BLOCKED = true,
-  ADDON_ACTION_FORBIDDEN = true }
+  ADDON_ACTION_FORBIDDEN = true, PLAYER_ENTERING_WORLD = true, PLAYER_REGEN_ENABLED = true }
 
 local frames = {}
 local function stub(name)
@@ -203,13 +203,18 @@ WorldFrame = CreateFrame("Frame", "WorldFrame")
 GetCoinTextureString = function(c) return c .. "c" end
 debugprofilestop = function() return 0 end
 time = os.time
+UISpecialFrames = {}
+tinsert = table.insert
+STUB_COMBAT = false
+InCombatLockdown = function() return STUB_COMBAT end
 STUB_VERSION = "test" -- a dev build
 C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and STUB_VERSION or nil end }
 
 -- Globals PickyLooter checks for on purpose; reading them while they're nil is fine.
 local OPTIONAL = { LibStub = true, PickyLooterDB = true, InterfaceOptions_AddCategory = true,
   InterfaceOptionsFrame_OpenToCategory = true, GetAddOnMetadata = true, C_Spell = true,
-  STUB_CORPSE = true, STUB_HOLD_CLEAR = true, STUB_REQUESTED = true, STUB_OPENED = true }
+  STUB_CORPSE = true, STUB_HOLD_CLEAR = true, STUB_REQUESTED = true, STUB_OPENED = true,
+  SettingsPanel = true, InterfaceOptionsFrame = true, PickyLooterWhatsNew = true, PickyLooterTour = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
