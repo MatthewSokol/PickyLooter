@@ -67,6 +67,15 @@ Start with `/picky debug` on and BugSack open.
 
 </details>
 
+<details open><summary><strong>2.2.17 Demo tour and What's new popups (#17)</strong> · 0 / 4</summary>
+
+- [ ] 2.2.17.1 `[beta]` After installing this build over 0.0.1, the What's new popup shows once after login, with the 0.1.0 highlights; **Take the tour** starts the tour (`acc-whatsnew`) `auto validated`
+- [ ] 2.2.17.2 `[beta]` `/picky demo`: walk every step with Next (7/7). The tour panel sits beside the settings window, the window says DEMO, and each step's lines show in the panel and in chat (`acc-demo-tour`) `auto validated`
+- [ ] 2.2.17.3 `[beta]` During the tour, loot a corpse: nothing is looted, chat says auto-looting is paused. After **End tour**, `/picky` shows your own settings and looting works again
+- [ ] 2.2.17.4 A clean install (`wow-env profile clean --addon PickyLooter`) shows the Welcome popup once (`acc-welcome`) `auto validated`
+
+</details>
+
 - [ ] 2.2.3 Gate: exit the game; `node tools/release-check.js` is GREEN (journal for this build, no PickyLooter errors) `auto executed · game exits` `auto validated`
 
 </details>

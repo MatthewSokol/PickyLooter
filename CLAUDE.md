@@ -20,3 +20,17 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 - Never change Blizzard's Auto Loot (or any other game setting). While it's on, PickyLooter only says so once per session.
 - If the client ever blocks `LootSlot` (`ADDON_ACTION_BLOCKED`), PickyLooter stops trying for the session. The fallback would be highlighting slots for the player to click: see `BACKLOG.md`.
 - Not compatible with fast auto-loot addons that need Blizzard's Auto Loot on (SpeedyAutoLoot): the README says so.
+
+## Demo
+
+`/picky demo` (`Demo.lua`) walks through the features with a made-up wolf corpse judged by the real rule (`ns.Decide`) in chat, beside the real settings window, which shows an in-memory copy of the settings (`ns.demo.db`, read through `ns.DB()`). `ns.DemoBlocks` in `Pass`/`Finish` is the one guard: no `LootSlot` or `CloseLoot` while it runs, and `ns.Journal` writes nothing. `/picky demo shots` (dev only, `DemoShots.lua` in the TOC's `#@do-not-package@` block) hides the DEMO markers for screenshots. A feature added later gets its step here and in `Demo.lua`.
+
+| Step | What it shows | Screenshot |
+|---|---|---|
+| `picky` | The made-up corpse at a 1s minimum: money, white, quest item and two greys looted, two cheap greys left | Settings + chat verdicts |
+| `stack` | Full-stack value on: the 10c Chipped Claw (stacks to 20) is now looted, the Bent Dagger still left | Full-stack box ticked |
+| `close` | The window closes on cheap greys; the chat report line | Report line in chat |
+| `room` | Bag-room rule at 10 slots with 14 free: every grey looted | Room box at 10 |
+| `skin` | Skinner rule: every grey from a skinnable corpse | Skinning section |
+| `autoloot` | Blizzard's Auto Loot must be off; Shift takes everything | Auto Loot line |
+| `start` | How to start for real and replay the tour | Tour panel |

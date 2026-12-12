@@ -4,6 +4,10 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **Demo tour** (`/picky demo`): a two-minute walk through every feature, judging a made-up corpse beside your settings window, marked DEMO. It never loots, auto-looting pauses while it runs, and nothing is saved.
+- **Welcome and What's new popups:** a welcome after a fresh install and the highlights after an update, each with a Take the tour button; `/picky whatsnew` shows them again.
+
 ## [0.0.1] - 2026-11-29
 
 ### Added
