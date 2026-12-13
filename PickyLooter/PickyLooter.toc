@@ -15,6 +15,7 @@ Skinner.lua
 Options.lua
 WhatsNew.lua
 Demo.lua
+DemoLoot.lua
 Tests.lua
 Mechanic.lua
 #@do-not-package@

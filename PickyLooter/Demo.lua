@@ -60,12 +60,18 @@ local STEPS = {
       "Money, quest items and anything better than grey are always looted.",
       "A grey is looted when its stack sells for at least the minimum: 3 Torn Hide Scraps at 40c are 1s 20c.",
       "Change the minimum in the window (press Enter), then type /picky demo picky." } },
+  { key = "leftover", title = "What's left on the corpse",
+    set = { fullStack = false, roomSlots = 0, closeWhenDone = false },
+    show = function() ns.DemoLootPlay() end, lines = {
+      "A stand-in loot window (marked DEMO) plays it out: PickyLooter takes each slot worth having.",
+      "With \"close the window\" off, the window stays open: only the cheap greys are left.",
+      "At chat logging verbose (/picky log verbose), each slot gets a line saying why." } },
   { key = "stack", title = "Value greys by a full stack", set = { fullStack = true, roomSlots = 0 },
     show = function() ShowCorpse() end, lines = {
       "\"Value stackable greys as a full stack\" is now ticked (/picky stack on).",
       "One Chipped Claw is 10c, but a bag slot holds 20 of them (2s): now it's looted.",
       "A Bent Dagger doesn't stack, so it still stays." } },
-  { key = "close", title = "Cheap greys stay on the corpse", set = { report = true },
+  { key = "close", title = "Cheap greys stay on the corpse", set = { report = true, closeWhenDone = true },
     show = function() ShowCorpse() end, lines = {
       "When only cheap greys are left, the loot window closes for you.",
       "The corpse keeps them; loot it again and only the cheap greys are there.",
@@ -163,6 +169,7 @@ function ns.DemoGo(i)
     Say("A made-up corpse in chat and made-up settings in PickyLooter's window, marked DEMO. "
       .. "Nothing is saved, nothing is looted, and /reload ends it.")
   end
+  if ns.DemoLootHide then ns.DemoLootHide() end
   step = i
   farthest = math.max(farthest, i)
   local s = STEPS[i]
@@ -188,6 +195,7 @@ function ns.DemoEnd()
   if not ns.demo then return end
   ns.demo = nil
   if panel then panel:Hide() end
+  if ns.DemoLootHide then ns.DemoLootHide() end
   if ns.RefreshPanel then ns.RefreshPanel() end
   Say("Ended: your own settings are back, and PickyLooter loots again.")
   ns.Journal("acc-demo-tour", farthest == #STEPS, farthest .. "/" .. #STEPS .. " steps")
@@ -207,6 +215,6 @@ function ns.DemoCommand(arg)
     for i, s in ipairs(STEPS) do
       if s.key == arg then ns.DemoGo(i) return end
     end
-    ns.Print("|cffffd200/picky demo|r, then next, back, off, list, or a step: picky, stack, close, room, skin, autoloot, start")
+    ns.Print("|cffffd200/picky demo|r, then next, back, off, list, or a step: picky, leftover, stack, close, room, skin, autoloot, start")
   end
 end
