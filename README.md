@@ -48,7 +48,7 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 | `/picky party on` / `off` | Same, while you're in a group with a skinner (the game doesn't show others' professions, so you say so) |
 | `/picky log off` / `basic` / `verbose` | Chat logging (default off; also a dropdown in the settings). Basic adds a line when a window is closed on cheap greys; verbose adds a line per loot slot with the decision and why |
 | `/picky debug` | Switch verbose logging on, and back to your previous level |
-| `/picky demo` | A two-minute tour of every feature (`next`, `back`, `off`, or a step: `picky`, `stack`, `close`, `room`, `skin`, `autoloot`, `start`). Auto-looting pauses while it runs |
+| `/picky demo` | A two-minute tour of every feature (`next`, `back`, `off`, or a step: `picky`, `leftover`, `stack`, `close`, `room`, `skin`, `autoloot`, `start`). Auto-looting pauses while it runs |
 | `/picky whatsnew` | What's new in this version (also shown once after an update) |
 | `/picky test` | Run the self-tests (they never loot or change settings); the panel's **Run self-tests** button does the same |
 
