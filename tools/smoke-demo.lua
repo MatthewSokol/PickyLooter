@@ -74,6 +74,11 @@ for k, v in pairs(before) do EXPECT("saved " .. k .. " untouched", db[k] == v, t
 for k in pairs(db) do
   if type(db[k]) ~= "table" and before[k] == nil then print("FAIL  the tour saved " .. k) end
 end
+-- Ending early (one step for a screenshot) writes nothing: it isn't a failed test.
+local early = #db.journal
+SLASH("demo stack")
+SLASH("demo off")
+EXPECT("an early end writes no journal entry", #db.journal == early, #db.journal - early)
 local seen = JOURNAL_SEEN()
 EXPECT("the journal has only the tour's end", #db.journal == journalBefore + 1 and seen["acc-demo-tour"] == true)
 

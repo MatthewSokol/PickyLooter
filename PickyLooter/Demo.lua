@@ -198,7 +198,8 @@ function ns.DemoEnd()
   if ns.DemoLootHide then ns.DemoLootHide() end
   if ns.RefreshPanel then ns.RefreshPanel() end
   Say("Ended: your own settings are back, and PickyLooter loots again.")
-  ns.Journal("acc-demo-tour", farthest == #STEPS, farthest .. "/" .. #STEPS .. " steps")
+  -- Only a finished tour proves 2.2.17.2; ending early (say, after one step for a screenshot) is no failure.
+  if farthest == #STEPS then ns.Journal("acc-demo-tour", true, farthest .. "/" .. #STEPS .. " steps") end
 end
 
 -- /picky demo [next|back|off|list|<step>|shots]

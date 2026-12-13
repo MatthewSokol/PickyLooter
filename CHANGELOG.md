@@ -7,6 +7,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ### Added
 - **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.
 
+### Fixed
+- Ending the demo tour before its last step no longer records a failed tour in the test journal.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
