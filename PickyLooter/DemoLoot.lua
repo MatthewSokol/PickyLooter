@@ -1,15 +1,9 @@
 -- The demo tour's stand-in loot window (/picky demo leftover): the made-up corpse (ns.DEMO_CORPSE) in a
 -- window of its own, marked DEMO. PickyLooter's choices play out slot by slot, each with its verbose chat
 -- line, until only the cheap greys are left. It's a picture: it never touches Blizzard's loot window,
--- loots nothing and saves nothing. Every name here is made up.
+-- loots nothing and saves nothing. Its items are real (Demo.lua), its rows show no item tooltips.
 local _, ns = ...
 
-local ICONS = {
-  "Interface\\Icons\\INV_Misc_Coin_02", "Interface\\Icons\\INV_Fabric_Linen_01",
-  "Interface\\Icons\\INV_Misc_Organ_03", "Interface\\Icons\\INV_Drink_06",
-  "Interface\\Icons\\INV_Misc_LeatherScrap_03", "Interface\\Icons\\INV_Misc_MonsterClaw_04",
-  "Interface\\Icons\\INV_Weapon_ShortBlade_01",
-}
 local GREY, WHITE = "|cff9d9d9d", "|cffffffff"
 local ROW, STEP_SECONDS = 40, 0.6
 
@@ -40,7 +34,7 @@ local function Build()
     r.icon = r:CreateTexture(nil, "ARTWORK")
     r.icon:SetSize(34, 34)
     r.icon:SetPoint("LEFT")
-    r.icon:SetTexture(ICONS[i])
+    r.icon:SetTexture(s.icon)
     r.count = r:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
     r.count:SetPoint("BOTTOMRIGHT", r.icon, "BOTTOMRIGHT", -2, 2)
     r.count:SetText((s.quantity or 1) > 1 and s.quantity or "")

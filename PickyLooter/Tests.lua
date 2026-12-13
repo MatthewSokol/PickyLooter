@@ -106,6 +106,30 @@ Add("rules.demo", "The tour never loots or touches saved settings", "Rules", fun
   return c.result("The tour can't loot or save")
 end)
 
+-- The demo corpse holds real items (wow-mod-dev demo rules): each has an item id and an icon, the stack
+-- story holds (slot 6 cheap but worth a full stack, slot 7 cheap and not stackable), and where this client
+-- has the item cached its quality, stack size and sell price match. Reads item data only, never bags.
+Add("rules.demoitems", "The demo corpse holds real items", "Rules", function()
+  local c = Checker()
+  local GII = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+  for i, s in ipairs(ns.DEMO_CORPSE) do
+    c.eq("slot " .. i .. " has an icon", type(s.icon) == "string" and s.icon:find("^Interface\\Icons\\") ~= nil, true)
+    if s.kind == "item" then
+      c.eq("slot " .. i .. " is a real item id", type(s.id) == "number" and s.id > 0, true)
+      local _, _, q, _, _, _, _, stack, _, _, price = GII(s.id)
+      if q ~= nil then
+        c.eq("slot " .. i .. " quality as the game has it", q, s.quality)
+        c.eq("slot " .. i .. " stack size as the game has it", stack, s.maxStack)
+        c.eq("slot " .. i .. " sell price as the game has it", price, s.price)
+      end
+    end
+  end
+  local six, seven = ns.DEMO_CORPSE[6], ns.DEMO_CORPSE[7]
+  c.eq("slot 6: cheap, worth a full stack", six.price * six.quantity < 100 and six.price * six.maxStack >= 100, true)
+  c.eq("slot 7: cheap, doesn't stack", seven.price < 100 and seven.maxStack == 1, true)
+  return c.result("Real items, and the stack story holds")
+end)
+
 Add("rules.whatsnew", "What's new highlights are well formed", "Rules", function()
   local c, prev = Checker(), nil
   for i, e in ipairs(ns.WhatsNew) do

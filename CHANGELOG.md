@@ -7,6 +7,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ### Added
 - **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.
 
+### Changed
+- **Demo corpse:** the tour's corpse now holds real Classic items (Linen Cloth, Prairie Wolf Heart, Worn Mail Vest, Chipped Boar Tusk, Broken Tooth, Feeble Sword) with their real icons, stack sizes and sell prices.
+
 ### Fixed
 - Ending the demo tour before its last step no longer records a failed tour in the test journal.
 

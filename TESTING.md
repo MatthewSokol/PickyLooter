@@ -78,7 +78,7 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.18 Leftover demo: a stand-in loot window (#18)</strong> · 0 / 3</summary>
 
-- [ ] 2.2.18.1 `[beta]` `/picky demo leftover`: a window titled Made-up Wolf, marked DEMO, shows 7 slots; after a moment the money, Linen Cloth, quest heart, Murky Vial and Torn Hide Scraps vanish one by one, each with a grey `Slot n (...)` chat line; Chipped Claw and Bent Dagger stay, and the window stays open
+- [ ] 2.2.18.1 `[beta]` `/picky demo leftover`: a window titled Made-up Wolf, marked DEMO, shows 7 slots; after a moment the money, Linen Cloth, Prairie Wolf Heart, Worn Mail Vest and Chipped Boar Tusks vanish one by one, each with a grey `Slot n (...)` chat line; Broken Tooth and Feeble Sword stay, and the window stays open
 - [ ] 2.2.18.2 `[beta]` Next, Back or End tour hides the stand-in window; nothing was looted or saved (`/picky` shows your own settings after End tour)
 - [ ] 2.2.18.3 Dev build: `/picky demo shots` hides the stand-in window's DEMO marker too, and a second `/picky demo shots` brings it back
 

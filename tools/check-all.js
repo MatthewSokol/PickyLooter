@@ -69,6 +69,12 @@ if (staticOnly) {
 const src = files.filter((f) => f.endsWith(".lua")).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 /db\.debug\s*=\s*true|^\s*chatLog\s*=\s*"(basic|verbose)"/m.test(src) ? fail("Debug off by default") : pass("Debug off by default");
 
+// 6. Demo frames show no game tooltips for their items: other addons add the player's own data to those
+// (wow-mod-dev demo rules). Build any demo tooltip with SetText and AddLine instead.
+const demoSrc = files.filter((f) => /^Demo/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+const tipCalls = demoSrc.match(/:(SetItemByID|SetHyperlink|SetBagItem|SetLootItem|SetInventoryItem)\(/g);
+tipCalls ? fail("Demo shows no real item tooltips", tipCalls.join(", ")) : pass("Demo shows no real item tooltips");
+
 // Report
 let failed = 0, warned = 0;
 for (const [status, name, detail] of results) {

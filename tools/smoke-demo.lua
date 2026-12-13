@@ -20,7 +20,7 @@ local journalBefore = #(db.journal or {})
 local n = #STUB_CHAT
 SLASH("demo")
 EXPECT("/picky demo starts the tour", ns.demo ~= nil and PickyLooterTour:IsShown())
-EXPECT("tour step 1 judges the made-up corpse", CHAT_SINCE(n):find("Torn Hide Scrap") ~= nil)
+EXPECT("tour step 1 judges the made-up corpse", CHAT_SINCE(n):find("Chipped Boar Tusk") ~= nil)
 EXPECT("the tour opens the settings", STUB_OPENED == 42)
 EXPECT("settings read the tour's copy", ns.DB() ~= db and ns.DB().minCopper == 100)
 for i = 2, #ns.DEMO_STEPS do SLASH("demo next") end

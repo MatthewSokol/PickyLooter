@@ -29,7 +29,7 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 |---|---|---|
 | `picky` | The made-up corpse at a 1s minimum: money, white, quest item and two greys looted, two cheap greys left | Settings + chat verdicts |
 | `leftover` | A stand-in loot window (`DemoLoot.lua`, marked DEMO) takes the looted slots one by one with the verbose chat line for each; close-the-window off, so the two cheap greys stay | Loot window with only the greys (+ chat lines; GIF) |
-| `stack` | Full-stack value on: the 10c Chipped Claw (stacks to 20) is now looted, the Bent Dagger still left | Full-stack box ticked |
+| `stack` | Full-stack value on: the 14c Broken Tooth (stacks to 10) is now looted, the Feeble Sword still left | Full-stack box ticked |
 | `close` | The window closes on cheap greys; the chat report line | Report line in chat |
 | `room` | Bag-room rule at 10 slots with 14 free: every grey looted | Room box at 10 |
 | `skin` | Skinner rule: every grey from a skinnable corpse | Skinning section |

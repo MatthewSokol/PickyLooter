@@ -3,18 +3,28 @@
 -- End tour). While it runs, ns.demo.db is an in-memory copy of the settings that the window and
 -- /picky read and change instead of yours (ns.DB, Core.lua), and the guard (ns.DemoBlocks) stops
 -- PickyLooter looting or closing any loot window. The tour explains auto-looting; it never loots.
--- Nothing of it is saved: /reload or logging out ends it. Every name here is made up.
+-- Nothing of it is saved: /reload or logging out ends it. The corpse holds real Classic items (name,
+-- icon, quality, stack size and sell price as the game has them) but never reads the player's own
+-- items, and no demo frame shows a game tooltip for them (wow-mod-dev demo rules).
 local _, ns = ...
 
--- The made-up corpse: what ns.ReadSlot would read from a loot window. Prices are per item, in copper.
+-- The made-up corpse: what ns.ReadSlot would read from a loot window. Real Classic items (id, quality,
+-- sell price per item in copper, max stack, icon: Wowhead Classic tooltip data, 2026-12-13). Slot 6 must
+-- stay a cheap grey that stacks (looted only as a full stack) and slot 7 a cheap grey that doesn't.
 local CORPSE = {
-  { label = "Money (1s 20c)", kind = "money" },
-  { label = "Linen Cloth x2 (white)", kind = "item", quality = 1, quantity = 2, price = 13 },
-  { label = "Demo Wolf Heart (quest item)", kind = "item", quality = 1, quantity = 1, price = 0, quest = true },
-  { label = "Murky Vial", kind = "item", quality = 0, quantity = 1, price = 300, maxStack = 1 },
-  { label = "Torn Hide Scrap x3", kind = "item", quality = 0, quantity = 3, price = 40, maxStack = 20 },
-  { label = "Chipped Claw", kind = "item", quality = 0, quantity = 1, price = 10, maxStack = 20 },
-  { label = "Bent Dagger", kind = "item", quality = 0, quantity = 1, price = 45, maxStack = 1 },
+  { label = "Money (1s 20c)", kind = "money", icon = "Interface\\Icons\\INV_Misc_Coin_02" },
+  { label = "Linen Cloth x2 (white)", kind = "item", id = 2589, quality = 1, quantity = 2, price = 13, maxStack = 20,
+    icon = "Interface\\Icons\\INV_Fabric_Linen_01" },
+  { label = "Prairie Wolf Heart (quest item)", kind = "item", id = 4804, quality = 1, quantity = 1, price = 0, maxStack = 1,
+    quest = true, icon = "Interface\\Icons\\INV_Misc_Organ_01" },
+  { label = "Worn Mail Vest", kind = "item", id = 1737, quality = 0, quantity = 1, price = 139, maxStack = 1,
+    icon = "Interface\\Icons\\INV_Chest_Chain" },
+  { label = "Chipped Boar Tusk x3", kind = "item", id = 771, quality = 0, quantity = 3, price = 38, maxStack = 5,
+    icon = "Interface\\Icons\\INV_Misc_Bone_04" },
+  { label = "Broken Tooth", kind = "item", id = 1222, quality = 0, quantity = 1, price = 14, maxStack = 10,
+    icon = "Interface\\Icons\\INV_Misc_Bone_08" },
+  { label = "Feeble Sword", kind = "item", id = 1413, quality = 0, quantity = 1, price = 55, maxStack = 1,
+    icon = "Interface\\Icons\\INV_Sword_04" },
 }
 ns.DEMO_CORPSE = CORPSE
 local FREE_SLOTS = 14 -- the made-up character's free bag slots
@@ -58,7 +68,7 @@ local STEPS = {
   { key = "picky", title = "Only greys worth your minimum", set = { fullStack = false, roomSlots = 0 },
     show = function() ShowCorpse() end, lines = {
       "Money, quest items and anything better than grey are always looted.",
-      "A grey is looted when its stack sells for at least the minimum: 3 Torn Hide Scraps at 40c are 1s 20c.",
+      "A grey is looted when its stack sells for at least the minimum: 3 Chipped Boar Tusks at 38c are 1s 14c.",
       "Change the minimum in the window (press Enter), then type /picky demo picky." } },
   { key = "leftover", title = "What's left on the corpse",
     set = { fullStack = false, roomSlots = 0, closeWhenDone = false },
@@ -69,8 +79,8 @@ local STEPS = {
   { key = "stack", title = "Value greys by a full stack", set = { fullStack = true, roomSlots = 0 },
     show = function() ShowCorpse() end, lines = {
       "\"Value stackable greys as a full stack\" is now ticked (/picky stack on).",
-      "One Chipped Claw is 10c, but a bag slot holds 20 of them (2s): now it's looted.",
-      "A Bent Dagger doesn't stack, so it still stays." } },
+      "One Broken Tooth is 14c, but a bag slot holds 10 of them (1s 40c): now it's looted.",
+      "A Feeble Sword doesn't stack, so it still stays." } },
   { key = "close", title = "Cheap greys stay on the corpse", set = { report = true, closeWhenDone = true },
     show = function() ShowCorpse() end, lines = {
       "When only cheap greys are left, the loot window closes for you.",
