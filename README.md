@@ -14,6 +14,22 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 - **It knows about skinning.** If you skin (or a group member does, when you say so), every grey is looted from skinnable corpses so they can be skinned.
 - **Your settings are yours.** It never changes Blizzard's Auto Loot or any other game setting.
 
+## Screenshots
+
+![PickyLooter takes each slot worth having; only the cheap greys stay on the corpse](docs/screenshots/leftover.gif)
+
+![What's left: the cheap greys, in the demo's stand-in loot window](docs/screenshots/leftover-loot-window.png)
+
+![Verbose chat logging: each loot slot's decision and why](docs/screenshots/leftover-chat.png)
+
+![The settings, with the tour beside them: the minimum in gold, silver and copper and every rule on one page](docs/screenshots/minimum-settings.png)
+
+![Full-stack value: a cheap grey that stacks is judged by a full bag slot](docs/screenshots/full-stack-chat.png)
+
+![The chat report: how many cheap greys were left, and their worth](docs/screenshots/chat-report-chat.png)
+
+Screenshots are from `/picky demo`, the built-in tour, with made-up settings.
+
 ## How it works
 
 **New here? Type `/picky demo` for a two-minute tour of every feature.** It judges a made-up corpse with your settings window open, marked DEMO; it never loots, and nothing is saved.

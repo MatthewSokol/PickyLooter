@@ -1,6 +1,6 @@
 # Listing: PickyLooter
 
-Draft for the CurseForge page (and Wago or WoWInterface later). The CurseForge project exists (1840675), with no file yet. Before the first upload: in-game screenshots with every name hidden, a logo, and a check of these keywords against the sites' current results.
+Draft for the CurseForge page (and Wago or WoWInterface later). The CurseForge project exists (1840675), with no file yet. Screenshots are in docs/screenshots (from the demo tour, names checked). Before the next upload: a check of these keywords against the sites' current results.
 
 ## Name
 PickyLooter (Grey Loot Filter)
@@ -33,10 +33,14 @@ wow-addon, bags-inventory, loot
 docs/logo.png
 
 ## Screenshots
-- docs/screenshots/loot-window.png | Money, the green and the valuable grey looted; the cheap grey left on the corpse.
-- docs/screenshots/settings.png | The settings: the minimum in gold, silver and copper, and every rule on one page.
-- docs/screenshots/debug.png | Verbose chat logging: each loot slot's decision and why.
-- docs/screenshots/demo.gif | Right-click a corpse: everything worth having goes to your bags, the window closes.
+- docs/screenshots/leftover.gif | Each slot worth having is taken, one by one; only the cheap greys stay (demo stand-in loot window).
+- docs/screenshots/leftover-loot-window.png | What's left on the corpse: only the cheap greys.
+- docs/screenshots/leftover-chat.png | Verbose chat logging: each loot slot's decision and why.
+- docs/screenshots/minimum-settings.png | The settings: the minimum in gold, silver and copper and every rule on one page, with the tour beside them.
+- docs/screenshots/full-stack-chat.png | Full-stack value: a 10c grey that stacks to 20 is worth 2s a bag slot, so it's looted.
+- docs/screenshots/chat-report-chat.png | The chat report: how many cheap greys were left, and their worth.
+
+More in docs/screenshots: the settings and chat for each tour step (bag room, skinner, chat report, the tour panel).
 
 ## Description
 README.md
