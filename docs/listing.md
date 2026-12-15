@@ -36,9 +36,9 @@ docs/logo.png
 - docs/screenshots/leftover.gif | Each slot worth having is taken, one by one; only the cheap greys stay (demo stand-in loot window).
 - docs/screenshots/leftover-loot-window.png | What's left on the corpse: only the cheap greys.
 - docs/screenshots/leftover-chat.png | Verbose chat logging: each loot slot's decision and why.
-- docs/screenshots/minimum-settings.png | The settings: the minimum in gold, silver and copper and every rule on one page, with the tour beside them.
-- docs/screenshots/full-stack-chat.png | Full-stack value: a 10c grey that stacks to 20 is worth 2s a bag slot, so it's looted.
-- docs/screenshots/chat-report-chat.png | The chat report: how many cheap greys were left, and their worth.
+- docs/screenshots/minimum-settings.png | The settings: the minimum in gold, silver and copper and every rule on one page.
+- docs/screenshots/full-stack-chat.png | Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it's looted.
+- docs/screenshots/chat-report-chat.png | The chat report: one cheap grey stack left on the corpse, worth 55c.
 
 More in docs/screenshots: the settings and chat for each tour step (bag room, skinner, chat report, the tour panel).
 
