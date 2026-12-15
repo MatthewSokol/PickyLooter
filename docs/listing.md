@@ -40,7 +40,5 @@ docs/logo.png
 - docs/screenshots/full-stack-chat.png | Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it's looted.
 - docs/screenshots/chat-report-chat.png | The chat report: one cheap grey stack left on the corpse, worth 55c.
 
-More in docs/screenshots: the settings and chat for each tour step (bag room, skinner, chat report, the tour panel).
-
 ## Description
 README.md
