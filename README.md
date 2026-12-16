@@ -71,6 +71,8 @@ PickyLooter only loots inside a loot window you opened yourself, one slot at a t
 
 In the Alpha version: untested, for testers only. Set the addon's release type to Alpha to get it.
 
+- **Demo tour** (`/picky demo`): a two-minute walk through every feature, judging a made-up corpse beside your settings window, marked DEMO. It never loots, auto-looting pauses while it runs, and nothing is saved.
+- **Welcome and What's new popups:** a welcome after a fresh install and the highlights after an update, each with a Take the tour button; `/picky whatsnew` shows them again.
 - **Picky looting:** loots everything except grey stacks worth less than a minimum (vendor price × stack size, default 1 silver). Money, quest items and anything better than grey are always looted; the window closes when only cheap greys are left.
 - **Settings panel and `/picky` commands:** on/off, the minimum (gold, silver, copper), closing the window, a chat report, and a bag-room rule. PickyLooter never changes Blizzard's Auto Loot: while it's on, PickyLooter waits and says so once per session.
 - **Full-stack value** (`/picky stack on`): values a stackable grey by what a full bag slot of it is worth, however few dropped.
@@ -78,6 +80,12 @@ In the Alpha version: untested, for testers only. Set the addon's release type t
 - **Self-tests:** a Run self-tests button in the settings, alongside `/picky test`.
 - **Chat logging levels** (off, basic, verbose), with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
 - **Skinner option:** loots every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
+
+### In development
+
+Done, not released yet.
+
+- **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.
 
 <!-- feature-status:end -->
 

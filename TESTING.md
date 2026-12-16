@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 3 changes, 37 rows
+Waiting since the last release (none yet): 4 changes, 38 rows
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -70,6 +70,12 @@ Start with `/picky debug` on and BugSack open.
 <details open><summary><strong>2.2.11 /picky debug returns to off (#11)</strong> · 0 / 1</summary>
 
 - [ ] 2.2.11.1 `[beta]` With chat logging at its default (off, never picked): `/picky debug` turns verbose on, a second `/picky debug` turns it back to off (the settings dropdown says Off, not Basic)
+
+</details>
+
+<details open><summary><strong>2.2.15 Feature status on the description page (#15)</strong> · 0 / 1</summary>
+
+- [ ] 2.2.15.1 `[beta]` After pasting `docs/curseforge-description.md` into CurseForge (project 1840675, Description), the page shows a Feature status section: In Beta (this release's features) and no stale In Alpha list. Regenerate with `feature-status.js --write` after the Beta's GitHub release exists, before pasting
 
 </details>
 
