@@ -1,6 +1,7 @@
 # Backlog
 
-Work to pick from. One line per item: `- [ ] **Title:** what and why (source; level)`.
+Work to pick from. One line per item: `- [ ] **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
+- [ ] **Title:** what and why (source; level)`.
 
 ## Inbox
 
