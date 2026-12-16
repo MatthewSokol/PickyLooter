@@ -5,7 +5,7 @@
 // show, upload it on the project's Images tab and swap in its CurseForge URL). The Developer notes section is dropped:
 // it's for people working on the repo. The logo is dropped too: CurseForge shows the project's own avatar.
 // docs/cf-images.json maps each image's repo path to its CurseForge gallery URL (Images tab, after upload);
-// an image with no URL there falls back to GitHub, which doesn't load while the repo is private.
+// an image with no URL there keeps its bare repo path: it shows broken until mapped, and carries no account name.
 const fs = require("fs"), path = require("path");
 const A = require("./addon.json"); // folder, displayName, repo
 const root = path.join(__dirname, "..");
@@ -26,7 +26,7 @@ const missing = [];
 md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => {
   if (CF[p]) return `${a}${CF[p]})`;
   missing.push(p);
-  return `${a}${RAW}/${p})`;
+  return `${a}${p})`;
 });
 md = md.replace(/(\]\()((?:RELEASING|TESTING|CHANGELOG|LICENSE)[^)\s]*)\)/g, (m, a, p) => `${a}${BLOB}/${p})`);
 md = md.replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, "$1");                // in-page links may not work there

@@ -17,17 +17,17 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 
 ## Screenshots
 
-![PickyLooter takes each slot worth having; only the cheap greys stay on the corpse](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/leftover.gif)
+![PickyLooter takes each slot worth having; only the cheap greys stay on the corpse](docs/screenshots/leftover.gif)
 
-![What's left: the cheap greys, in the demo's stand-in loot window](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/leftover-loot-window.png)
+![What's left: the cheap greys, in the demo's stand-in loot window](docs/screenshots/leftover-loot-window.png)
 
-![Verbose chat logging: each loot slot's decision and why](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/leftover-chat.png)
+![Verbose chat logging: each loot slot's decision and why](docs/screenshots/leftover-chat.png)
 
-![The settings: the minimum in gold, silver and copper and every rule on one page](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/minimum-settings.png)
+![The settings: the minimum in gold, silver and copper and every rule on one page](docs/screenshots/minimum-settings.png)
 
-![Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it is looted](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/full-stack-chat.png)
+![Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it is looted](docs/screenshots/full-stack-chat.png)
 
-![The chat report: one cheap grey stack left on the corpse, worth 55c](https://raw.githubusercontent.com/MatthewSokol/PickyLooter/main/docs/screenshots/chat-report-chat.png)
+![The chat report: one cheap grey stack left on the corpse, worth 55c](docs/screenshots/chat-report-chat.png)
 
 Screenshots are from `/picky demo`, the built-in tour, with made-up settings.
 
