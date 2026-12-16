@@ -4,6 +4,8 @@
 // Repo paths for images and files become absolute GitHub URLs (CurseForge shows external images; if one doesn't
 // show, upload it on the project's Images tab and swap in its CurseForge URL). The Developer notes section is dropped:
 // it's for people working on the repo. The logo is dropped too: CurseForge shows the project's own avatar.
+// docs/cf-images.json maps each image's repo path to its CurseForge gallery URL (Images tab, after upload);
+// an image with no URL there falls back to GitHub, which doesn't load while the repo is private.
 const fs = require("fs"), path = require("path");
 const A = require("./addon.json"); // folder, displayName, repo
 const root = path.join(__dirname, "..");
@@ -18,7 +20,14 @@ let md = fs.readFileSync(path.join(root, "README.md"), "utf8").replace(/\r\n/g, 
 md = md.replace(/^# .*\n+/, "");                                  // CurseForge shows the name as the page title
 md = md.replace(/^<img src="docs\/logo\.png"[^>]*>\n+/m, "");     // and the logo as the avatar
 md = md.replace(/\n## Developer notes\n[\s\S]*?(?=\n## |$)/, "\n");   // repo-only
-md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => `${a}${RAW}/${p})`);
+const mapFile = path.join(root, "docs", "cf-images.json");
+const CF = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, "utf8")) : {};
+const missing = [];
+md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => {
+  if (CF[p]) return `${a}${CF[p]})`;
+  missing.push(p);
+  return `${a}${RAW}/${p})`;
+});
 md = md.replace(/(\]\()((?:RELEASING|TESTING|CHANGELOG|LICENSE)[^)\s]*)\)/g, (m, a, p) => `${a}${BLOB}/${p})`);
 md = md.replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, "$1");                // in-page links may not work there
 md = md.replace(/\n{3,}/g, "\n\n").trim() + "\n";
@@ -36,3 +45,4 @@ fs.writeFileSync(out, header + md);
 const imgs = [...md.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
 console.log(`docs/curseforge-description.md: ${md.length} characters, ${imgs.length} images`);
 for (const u of new Set(imgs)) console.log("  image " + u);
+for (const p of new Set(missing)) console.log(`  not on CurseForge yet: ${p} (upload it on the Images tab, put its URL in docs/cf-images.json, rerun)`);

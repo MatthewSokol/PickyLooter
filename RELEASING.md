@@ -27,6 +27,6 @@ the GitHub release, switches the CurseForge file to Release (`tools/cf-promote.j
 token.
 
 After an upload, the run's summary says what's left by hand: pasting `docs/curseforge-description.md` when the
-README changed (regenerate it with `node tools/cf-description.js`), and images on the project's Images tab.
+README changed (regenerate it with `node tools/cf-description.js`), and images on the project's Images tab: put each one's CurseForge URL in `docs/cf-images.json`, then regenerate.
 
 **While PickyLooter is parked, push no tags.**
