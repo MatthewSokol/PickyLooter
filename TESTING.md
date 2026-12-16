@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 2 changes, 36 rows
+Waiting since the last release (none yet): 3 changes, 37 rows
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -64,6 +64,12 @@ Start with `/picky debug` on and BugSack open.
 - [ ] 2.2.2.1 `/picky stack on`, then a single cheap grey that stacks (say 10c, stacks to 20) is looted; `/picky debug` says "as a full stack" (`acc-loot-full-stack`) `auto validated`
 - [ ] 2.2.2.2 With it on, a cheap grey that doesn't stack (a broken weapon or armor piece) still stays on the corpse
 - [ ] 2.2.2.3 The panel's "Value stackable greys as a full stack" box matches `/picky stack`, and `/reload` keeps it
+
+</details>
+
+<details open><summary><strong>2.2.11 /picky debug returns to off (#11)</strong> · 0 / 1</summary>
+
+- [ ] 2.2.11.1 `[beta]` With chat logging at its default (off, never picked): `/picky debug` turns verbose on, a second `/picky debug` turns it back to off (the settings dropdown says Off, not Basic)
 
 </details>
 
