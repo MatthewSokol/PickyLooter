@@ -112,18 +112,22 @@ local function Check(parent, label, key, anchor, y)
   return cb
 end
 
+-- SetText on a box that is hidden or never drawn can leave its text scrolled out of view (an empty-looking box
+-- on the first open after a /reload): every write goes through Show, which also puts the cursor back at the start.
+local function Show(eb, text) eb:SetText(text); eb:SetCursorPosition(0) end
+
 local function Box(parent, width, anchor, x, y, get, set)
   local eb = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
   eb:SetSize(width, 20); eb:SetAutoFocus(false)
   eb:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", x, y)
   local function apply(self)
     if not set(self:GetText()) then P("That isn't a valid amount.") end
-    self:SetText(get()); self:ClearFocus()
+    Show(self, get()); self:ClearFocus()
   end
   eb:SetScript("OnEnterPressed", apply)
-  eb:SetScript("OnEditFocusLost", function(self) self:SetText(get()) end)
-  eb:SetScript("OnEscapePressed", function(self) self:SetText(get()); self:ClearFocus() end)
-  refreshers[#refreshers + 1] = function() eb:SetText(get()) end
+  eb:SetScript("OnEditFocusLost", function(self) Show(self, get()) end)
+  eb:SetScript("OnEscapePressed", function(self) Show(self, get()); self:ClearFocus() end)
+  refreshers[#refreshers + 1] = function() Show(eb, get()) end
   return eb
 end
 
