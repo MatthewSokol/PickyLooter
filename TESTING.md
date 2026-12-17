@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 4 changes, 39 rows
+Waiting since the last release (none yet): 4 changes, 40 rows
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -79,13 +79,14 @@ Start with `/picky debug` on and BugSack open.
 
 </details>
 
-<details open><summary><strong>2.2.17 Demo tour and What's new popups (#17)</strong> · 0 / 5</summary>
+<details open><summary><strong>2.2.17 Demo tour and What's new popups (#17)</strong> · 1 / 6</summary>
 
 - [ ] 2.2.17.1 `[beta]` After installing this build over 0.0.1, the What's new popup shows once after login, with the 0.1.0 highlights; **Take the tour** starts the tour (`acc-whatsnew`) `auto validated`
 - [ ] 2.2.17.2 `[beta]` `/picky demo`: walk every step with Next (8/8). The tour panel sits beside the settings window, the window says DEMO, and each step's lines show in the panel and in chat (`acc-demo-tour`) `auto validated`
 - [ ] 2.2.17.3 `[beta]` During the tour, loot a corpse: nothing is looted, chat says auto-looting is paused. After **End tour**, `/picky` shows your own settings and looting works again
 - [ ] 2.2.17.4 A clean install (`wow-env profile clean --addon PickyLooter`) shows the Welcome popup once (`acc-welcome`) `auto validated`
-- [ ] 2.2.17.5 `[beta]` Right after a `/reload`, `/picky demo picky`: the minimum box shows 1s and the bag-slots box 0 (not empty); `/picky demo off`, then `/picky settings` shows your own values in both boxes
+- [x] 2.2.17.5 `[beta]` Right after a `/reload`, `/picky demo picky`: the minimum box shows 1s and the bag-slots box 0 (not empty) · seen 2026-12-17 in the settings retake
+- [ ] 2.2.17.6 `[beta]` After `/picky demo off`, `/picky settings` shows your own values in both boxes
 
 </details>
 
