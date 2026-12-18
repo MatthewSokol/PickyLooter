@@ -1,7 +1,6 @@
 # Backlog
 
-Work to pick from. One line per item: `- [ ] **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
-- [ ] **Title:** what and why (source; level)`.
+Work to pick from. One line per item: `- [ ] **Title:** what and why (source; level)`.
 
 ## Inbox
 
@@ -11,9 +10,11 @@ Work to pick from. One line per item: `- [ ] **Classic Era on CurseForge:** uplo
 - [ ] **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
 - [x] **TOC website:** `## X-Website` once there's a public page (wow-mod-seo; none)
 
-
 ## Later
 
+- [ ] **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
+  - [ ] `docs/screenshots/minimum-settings.png`: the world faintly shows through Blizzard's see-through options panel (terrain and a dark silhouette left of centre, plain once brightened). Staging: only PickyLooter on (plus BugGrabber/BugSack if wanted), no demo running (`/picky demo off`), stand indoors with the camera against a dark wall, `/picky`, mouse off the panel; capture the PickyLooter title down to the Chat logging dropdown at the same scale; change no setting (chat logging stays as saved)
+- [ ] **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
 - [ ] **Highlight fallback:** if the client ever blocks LootSlot (`acc-loot-unblocked` fails), highlight qualifying loot slots for one click each instead (design note; minor)
 - [ ] **Per-character minimum:** optional per-character override of the minimum (idea; minor)
 
