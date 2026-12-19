@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (none yet): 4 changes, 40 rows
+Waiting since the last release (0.2.0 Beta, 2026-12-19): 0 changes; unplayed rows from 0.2.0 are `[backlog]`, queued in Mod Todo
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -69,7 +69,7 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.11 /picky debug returns to off (#11)</strong> · 0 / 1</summary>
 
-- [ ] 2.2.11.1 `[beta]` With chat logging at its default (off, never picked): `/picky debug` turns verbose on, a second `/picky debug` turns it back to off (the settings dropdown says Off, not Basic)
+- [ ] 2.2.11.1 `[backlog]` With chat logging at its default (off, never picked): `/picky debug` turns verbose on, a second `/picky debug` turns it back to off (the settings dropdown says Off, not Basic)
 
 </details>
 
@@ -81,19 +81,19 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.17 Demo tour and What's new popups (#17)</strong> · 1 / 6</summary>
 
-- [ ] 2.2.17.1 `[beta]` After installing this build over 0.0.1, the What's new popup shows once after login, with the 0.1.0 highlights; **Take the tour** starts the tour (`acc-whatsnew`) `auto validated`
-- [ ] 2.2.17.2 `[beta]` `/picky demo`: walk every step with Next (8/8). The tour panel sits beside the settings window, the window says DEMO, and each step's lines show in the panel and in chat (`acc-demo-tour`) `auto validated`
-- [ ] 2.2.17.3 `[beta]` During the tour, loot a corpse: nothing is looted, chat says auto-looting is paused. After **End tour**, `/picky` shows your own settings and looting works again
+- [ ] 2.2.17.1 `[backlog]` After installing this build over 0.0.1, the What's new popup shows once after login, with the 0.1.0 highlights; **Take the tour** starts the tour (`acc-whatsnew`) `auto validated`
+- [ ] 2.2.17.2 `[backlog]` `/picky demo`: walk every step with Next (8/8). The tour panel sits beside the settings window, the window says DEMO, and each step's lines show in the panel and in chat (`acc-demo-tour`) `auto validated`
+- [ ] 2.2.17.3 `[backlog]` During the tour, loot a corpse: nothing is looted, chat says auto-looting is paused. After **End tour**, `/picky` shows your own settings and looting works again
 - [ ] 2.2.17.4 A clean install (`wow-env profile clean --addon PickyLooter`) shows the Welcome popup once (`acc-welcome`) `auto validated`
 - [x] 2.2.17.5 `[beta]` Right after a `/reload`, `/picky demo picky`: the minimum box shows 1s and the bag-slots box 0 (not empty) · seen 2026-12-17 in the settings retake
-- [ ] 2.2.17.6 `[beta]` After `/picky demo off`, `/picky settings` shows your own values in both boxes
+- [ ] 2.2.17.6 `[backlog]` After `/picky demo off`, `/picky settings` shows your own values in both boxes
 
 </details>
 
 <details open><summary><strong>2.2.18 Leftover demo: a stand-in loot window (#18)</strong> · 0 / 3</summary>
 
-- [ ] 2.2.18.1 `[beta]` `/picky demo leftover`: a window titled Made-up Wolf, marked DEMO, shows 7 slots; after a moment the money, Linen Cloth, Prairie Wolf Heart, Worn Mail Vest and Chipped Boar Tusks vanish one by one, each with a grey `Slot n (...)` chat line; Broken Tooth and Feeble Sword stay, and the window stays open
-- [ ] 2.2.18.2 `[beta]` Next, Back or End tour hides the stand-in window; nothing was looted or saved (`/picky` shows your own settings after End tour)
+- [ ] 2.2.18.1 `[backlog]` `/picky demo leftover`: a window titled Made-up Wolf, marked DEMO, shows 7 slots; after a moment the money, Linen Cloth, Prairie Wolf Heart, Worn Mail Vest and Chipped Boar Tusks vanish one by one, each with a grey `Slot n (...)` chat line; Broken Tooth and Feeble Sword stay, and the window stays open
+- [ ] 2.2.18.2 `[backlog]` Next, Back or End tour hides the stand-in window; nothing was looted or saved (`/picky` shows your own settings after End tour)
 - [ ] 2.2.18.3 Dev build: `/picky demo shots` hides the stand-in window's DEMO marker too, and a second `/picky demo shots` brings it back
 
 </details>
