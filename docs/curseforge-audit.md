@@ -14,7 +14,7 @@ Every change made to this project's CurseForge pages through the browser: the pl
   - 8.4.1 Relations: add Incompatible: SpeedyAutoLoot (both loot automatically; live Relations has 0 entries).
 - **Approved:** 7 of 7 rows ticked on the plan page and "Proceed with UI driven update" clicked 2026-12-19 18:54 UTC (ticked content matched each row's hash). Then every row of sections 3-15 was approved in chat: "Ok all are approved, run them all then give me the validation page".
 - **Backup:** `docs/curseforge-backup/2026-12-19/`: the live description, gallery (images, titles, captions, featured), relations and general settings as read at 19:38 UTC, before any change.
-- **Done (20:15 UTC):** signed in and on project 1840675 checked first; then:
+- **Done (2026-12-19, after the backup above; finished by 20:10 UTC):** signed in and on project 1840675 checked first; then:
   - 8.2.1-8.2.6 uploaded 6 (gallery was empty); titles, captions, featured read back (image 6 needed a second Apply)
   - 8.4.1 Speedy AutoLoot (295182, Yuyuli) Incompatible; reload lists it
 - **Not done:** nothing skipped.
