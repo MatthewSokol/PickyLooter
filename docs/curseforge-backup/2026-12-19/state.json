@@ -1,0 +1,13 @@
+{
+  "project": 1840675,
+  "readAt": "2026-12-19T19:38:35.795Z",
+  "source": "author pages (read only): description editor, media gallery, relations, general settings",
+  "gallery": [],
+  "relations": [],
+  "general": {
+    "name": "PickyLooter (Grey Loot Filter)",
+    "slug": "pickylooter-grey-loot-filter",
+    "summary": "Auto-loots everything except grey items worth less than your minimum, judged by the stack's vendor value. (Forever and Classic Era)",
+    "mainCategory": "Bags & Inventory"
+  }
+}

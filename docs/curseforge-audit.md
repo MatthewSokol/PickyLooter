@@ -1,0 +1,21 @@
+# CurseForge audit
+
+Every change made to this project's CurseForge pages through the browser: the plan, the backup, the approvals, what was done and the review. Append only; entries are kept at least 2 weeks (wow-mod-seo `references/curseforge-ui.md` §5).
+
+## 2026-12-19: gallery, description and listing settings (plan section 8)
+
+- **Plan:** CurseForge update plan page, section 8 (project 1840675):
+  - 8.2.1 upload `01 - leftover.gif`: title "Only the cheap greys stay", caption "Each slot worth having is taken, one by one; only the cheap greys stay (demo stand-in loot window).", featured
+  - 8.2.2 upload `02 - leftover-loot-window.png`: title "What's left on the corpse", caption "What's left on the corpse: only the cheap greys."
+  - 8.2.3 upload `03 - leftover-chat.png`: title "Verbose chat logging", caption "Verbose chat logging: each loot slot's decision and why."
+  - 8.2.4 upload `04 - minimum-settings.png`: title "The settings", caption "The settings: the minimum in gold, silver and copper and every rule on one page."
+  - 8.2.5 upload `05 - full-stack-chat.png`: title "Full-stack value", caption "Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it's looted."
+  - 8.2.6 upload `06 - chat-report-chat.png`: title "The chat report", caption "The chat report: one cheap grey stack left on the corpse, worth 55c."
+  - 8.4.1 Relations: add Incompatible: SpeedyAutoLoot (both loot automatically; live Relations has 0 entries).
+- **Approved:** 7 of 7 rows ticked on the plan page and "Proceed with UI driven update" clicked 2026-12-19 18:54 UTC (ticked content matched each row's hash). Then every row of sections 3-15 was approved in chat: "Ok all are approved, run them all then give me the validation page".
+- **Backup:** `docs/curseforge-backup/2026-12-19/`: the live description, gallery (images, titles, captions, featured), relations and general settings as read at 19:38 UTC, before any change.
+- **Done (20:15 UTC):** signed in and on project 1840675 checked first; then:
+  - 8.2.1-8.2.6 uploaded 6 (gallery was empty); titles, captions, featured read back (image 6 needed a second Apply)
+  - 8.4.1 Speedy AutoLoot (295182, Yuyuli) Incompatible; reload lists it
+- **Not done:** nothing skipped.
+- **Validation:** pending: the validation page, checked in incognito.
