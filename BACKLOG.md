@@ -1,22 +1,23 @@
 # Backlog
 
-Work to pick from. One line per item: `- [ ] **Title:** what and why (source; level)`.
+Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source; level)`, P0–P5 after the box (untagged counts as P3).
 
 ## Inbox
 
 ## Next
 
+- [ ] P2 **CurseForge listing for 0.2.0:** upload the 6 images on the Images tab (docs/listing.md order), add the Relation Incompatible: SpeedyAutoLoot, then paste the regenerated description (TESTING 2.2.15.1); by hand, the shipped Beta's page has no images yet (0.2.0 Beta; none)
 - [x] **Listing images:** a default logo is in `docs/logo.png` (replace it if you like); three or four screenshots and a 5 to 15 second GIF, in game with every name hidden (paths in `docs/listing.md`); needs the in-game test first (wow-mod-seo; none)
-- [ ] **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
+- [ ] P3 **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
 - [x] **TOC website:** `## X-Website` once there's a public page (wow-mod-seo; none)
 
 ## Later
 
-- [ ] **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
-  - [ ] `docs/screenshots/minimum-settings.png`: the world faintly shows through Blizzard's see-through options panel (terrain and a dark silhouette left of centre, plain once brightened). Staging: only PickyLooter on (plus BugGrabber/BugSack if wanted), no demo running (`/picky demo off`), stand indoors with the camera against a dark wall, `/picky`, mouse off the panel; capture the PickyLooter title down to the Chat logging dropdown at the same scale; change no setting (chat logging stays as saved)
-- [ ] **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
-- [ ] **Highlight fallback:** if the client ever blocks LootSlot (`acc-loot-unblocked` fails), highlight qualifying loot slots for one click each instead (design note; minor)
-- [ ] **Per-character minimum:** optional per-character override of the minimum (idea; minor)
+- [ ] P4 **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
+  - [ ] P4 `docs/screenshots/minimum-settings.png`: the world faintly shows through Blizzard's see-through options panel (terrain and a dark silhouette left of centre, plain once brightened). Staging: only PickyLooter on (plus BugGrabber/BugSack if wanted), no demo running (`/picky demo off`), stand indoors with the camera against a dark wall, `/picky`, mouse off the panel; capture the PickyLooter title down to the Chat logging dropdown at the same scale; change no setting (chat logging stays as saved)
+- [ ] P4 **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
+- [ ] P5 **Highlight fallback:** if the client ever blocks LootSlot (`acc-loot-unblocked` fails), highlight qualifying loot slots for one click each instead (design note; minor)
+- [ ] P5 **Per-character minimum:** optional per-character override of the minimum (idea; minor)
 
 ## Done
 
