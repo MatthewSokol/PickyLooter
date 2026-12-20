@@ -1,0 +1,14 @@
+{
+  "project_id": 1840675,
+  "read_at": "2026-12-20T23:31:16Z",
+  "page": "General settings, before the slug change",
+  "name": "PickyLooter (Grey Loot Filter)",
+  "slug": "pickylooter-grey-loot-filter",
+  "summary": "Auto-loots everything except grey items worth less than your minimum, judged by the stack's vendor value. (Forever and Classic Era)",
+  "main_category": "Bags & Inventory",
+  "additional_categories": ["Miscellaneous"],
+  "allow_comments": true,
+  "unlisted": false,
+  "project_pages": false,
+  "social_links": [{ "type": "GitHub", "url": "https://github.com/MatthewSokol/PickyLooter" }]
+}
