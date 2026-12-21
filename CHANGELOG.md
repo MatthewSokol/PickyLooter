@@ -4,7 +4,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-21
+## [1.0.0] - 2026-12-21
 
 ### Added
 - **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
