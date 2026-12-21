@@ -90,6 +90,7 @@ PickyLooter only loots inside a loot window you opened yourself, one slot at a t
 
 In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
 
+- **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
 - **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.
 - **Demo tour** (`/picky demo`): a two-minute walk through every feature, judging a made-up corpse beside your settings window, marked DEMO. It never loots, auto-looting pauses while it runs, and nothing is saved.
 - **Welcome and What's new popups:** a welcome after a fresh install and the highlights after an update, each with a Take the tour button; `/picky whatsnew` shows them again.
@@ -100,12 +101,6 @@ In the Beta version. To get Betas in the CurseForge app, right-click the addon a
 - **Self-tests:** a Run self-tests button in the settings, alongside `/picky test`.
 - **Chat logging levels** (off, basic, verbose), with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
 - **Skinner option:** loots every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
-
-### In development
-
-Done, not released yet.
-
-- **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
 
 <!-- feature-status:end -->
 
