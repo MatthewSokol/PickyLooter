@@ -7,6 +7,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 ## Next
 
 - [ ] P2 **CurseForge listing for 0.2.0:** upload the 6 images on the Images tab (docs/listing.md order), add the Relation Incompatible: SpeedyAutoLoot, then paste the regenerated description (TESTING 2.2.15.1); by hand, the shipped Beta's page has no images yet (0.2.0 Beta; none)
+- [ ] P3 **LagLens relation:** once PR 24 is merged, add LagLens (project 1888231) as an Optional Dependency relation on CurseForge, through an approval page and backup (LagLens session, 2026-12-21; P3)
 - [x] **Listing images:** a default logo is in `docs/logo.png` (replace it if you like); three or four screenshots and a 5 to 15 second GIF, in game with every name hidden (paths in `docs/listing.md`); needs the in-game test first (wow-mod-seo; none)
 - [ ] P3 **Keywords check:** compare the name and summary in `docs/listing.md` with the sites' current results for "loot filter" and "auto loot" before the first upload (wow-mod-seo; none)
 - [x] **TOC website:** `## X-Website` once there's a public page (wow-mod-seo; none)
