@@ -238,8 +238,10 @@ local function Pass(final)
   if ctx.lootAll then ns.JournalOnce("acc-lootall-" .. ctx.lootAll:gsub(" ", "-"), true) end
   state.passing = true -- LootSlot can clear a slot right away; Finish waits for the whole pass
   state.waiting, state.left, state.leftValue, state.lockedLeft = 0, 0, 0, 0
+  local read, took = 0, 0 -- for LagLens (LagLensReports.lua)
   for slot = GetNumLootItems(), 1, -1 do
     if not state.pending[slot] then
+      read = read + 1
       local s = ns.ReadSlot(slot)
       local action, why, value = ns.Decide(s, ctx)
       if action == "wait" and final then action, why = "loot", "price never arrived: looted to be safe" end
@@ -249,6 +251,7 @@ local function Pass(final)
         state.looted = state.looted + 1
         if why:find("^grey worth") then state.worthGreys = state.worthGreys + 1 end
         if why:find("full stack") then ns.JournalOnce("acc-loot-full-stack", true) end
+        took = took + 1
         LootSlot(slot)
       elseif action == "wait" then
         state.waiting = state.waiting + 1
@@ -260,7 +263,12 @@ local function Pass(final)
     end
   end
   state.passing = false
+  ns.lag.passes = ns.lag.passes + 1
+  ns.LagCount("passes", 1)
+  ns.LagCount("slots read", read)
+  if took > 0 then ns.LagCount("slots looted", took) end
   if state.waiting > 0 then
+    ns.LagCount("price waits", state.waiting)
     local serial = state.serial
     C_Timer.After(WAIT_SECONDS, function()
       if state.serial == serial and state.waiting > 0 then Pass(true) end
@@ -274,6 +282,8 @@ local function OnLootReady(autoLootArg)
   if state.open then return end -- LOOT_READY and LOOT_OPENED both fire; handle the first
   state.open, state.done, state.serial = true, false, state.serial + 1
   state.pending, state.looted, state.worthGreys = {}, 0, 0
+  ns.lag.windows = ns.lag.windows + 1
+  ns.LagCount("windows", 1)
   if not db.enabled then return ns.Dbg("Loot window: PickyLooter is off") end
   if ns.BlizzardAutoLoots(autoLootArg) then
     ns.Dbg("Loot window: Blizzard Auto Loot takes everything")
@@ -318,6 +328,7 @@ ev:SetScript("OnEvent", function(_, event, a1)
   elseif (event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN") and a1 == ADDON then
     state.blocked = true
     ns.Journal("acc-loot-unblocked", false, event)
+    ns.LagMark("looting blocked by the game")
     ns.Print("|cffff4040The game blocked PickyLooter's looting (%s).|r Loot by hand for now, and please report it.", event)
   end
 end)

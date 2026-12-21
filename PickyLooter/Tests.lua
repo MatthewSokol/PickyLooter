@@ -183,6 +183,24 @@ Add("client.price", "Sell prices can be read", "Client", function()
   return c.result("Prices and bag space read fine")
 end)
 
+Add("client.laglens", "LagLens reports are small and plain", "Client", function()
+  local c = Checker()
+  local s, keys, plain, LL = ns.LagState(), 0, true, rawget(_G, "LagLens")
+  for k, v in pairs(s) do
+    keys = keys + 1
+    local t = type(v)
+    if type(k) ~= "string" or not (t == "number" or t == "boolean" or (t == "string" and #v <= 40)) then plain = false end
+  end
+  c.eq("state has at most 20 keys", keys <= 20, true)
+  c.eq("state holds only numbers, booleans and short strings", plain, true)
+  if not LL then c.warn("LagLens", "not loaded: the reports do nothing")
+  else
+    c.eq("LagLens.Count", type(LL.Count), "function")
+    c.eq("LagLens.Provide", type(LL.Provide), "function")
+  end
+  return c.result(LL and "Reporting to LagLens" or "Ready for LagLens")
+end)
+
 ---------------------------------------------------------------------------------------------------
 -- Environment
 

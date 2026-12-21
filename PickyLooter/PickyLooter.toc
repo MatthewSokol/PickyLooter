@@ -4,7 +4,7 @@
 ## Author: ViperXpyro
 ## X-Website: https://www.curseforge.com/projects/1840675
 ## Version: @project-version@
-## OptionalDeps: !Mechanic
+## OptionalDeps: !Mechanic, LagLens
 ## SavedVariables: PickyLooterDB
 ## IconTexture: Interface\AddOns\PickyLooter\Media\Logo
 ## Category: Loot
@@ -12,6 +12,7 @@
 ## X-Curse-Project-ID: 1840675
 
 Core.lua
+LagLensReports.lua
 Skinner.lua
 Options.lua
 WhatsNew.lua
