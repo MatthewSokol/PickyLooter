@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (0.2.0 Beta, 2026-12-19): 1 change, 3 rows (2.2.22); unplayed rows from 0.2.0 are `[backlog]`, queued in Mod Todo
+Waiting since the last release (0.2.0 Beta, 2026-12-19): 1 change, 3 rows (2.2.24); unplayed rows from 0.2.0 are `[backlog]`, queued in Mod Todo
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -98,11 +98,11 @@ Start with `/picky debug` on and BugSack open.
 
 </details>
 
-<details open><summary><strong>2.2.22 LagLens reports (#22) [P1]</strong> · 0 / 3</summary>
+<details open><summary><strong>2.2.24 LagLens reports (#24) [P1]</strong> · 0 / 3</summary>
 
-- [ ] 2.2.22.1 `[beta]` `[P1]` Litmus, with LagLens on: `/reload`, no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper)
-- [ ] 2.2.22.2 `[backlog]` `[P3]` With LagLens off (AddOns list), PickyLooter loots as usual and `/picky test` passes, with a warning that LagLens isn't loaded
-- [ ] 2.2.22.3 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
+- [ ] 2.2.24.1 `[beta]` `[P1]` Litmus, with LagLens on: `/reload`, no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper)
+- [ ] 2.2.24.2 `[backlog]` `[P3]` With LagLens off (AddOns list), PickyLooter loots as usual and `/picky test` passes, with a warning that LagLens isn't loaded
+- [ ] 2.2.24.3 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
 
 </details>
 
