@@ -6,7 +6,7 @@ local ADDON, ns = ...
 
 ns.WhatsNew = {
   { v = "1.0.0",
-    "New: with LagLens installed (optional), PickyLooter adds its loot counts to LagLens's lag reports." },
+    "New: with LagLens installed (optional), your loot counts show in its lag reports." },
   { v = "0.1.0",
     "New: /picky demo, a two-minute tour of every feature with a made-up corpse.",
     "This popup: what's new after each update, with a button for the tour." },
