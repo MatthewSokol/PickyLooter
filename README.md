@@ -76,6 +76,8 @@ corpse they can't skin.
 
 PickyLooter needs Blizzard's Auto Loot off, so it doesn't work alongside fast auto-loot addons that need it on, such as SpeedyAutoLoot: use one or the other.
 
+With [LagLens](https://www.curseforge.com/projects/1888231) (optional), PickyLooter adds its loot counts and state to LagLens's lag snapshots and `/laglens api`.
+
 ## Within the rules
 
 PickyLooter only loots inside a loot window you opened yourself, one slot at a time, the way the game's own Auto Loot does. It never opens corpses, confirms bind-on-pickup prompts, rolls on group loot, or acts when you aren't looting.
@@ -97,6 +99,12 @@ In the Beta version. To get Betas in the CurseForge app, right-click the addon a
 - **Self-tests:** a Run self-tests button in the settings, alongside `/picky test`.
 - **Chat logging levels** (off, basic, verbose), with `/picky log` and a dropdown in the settings; off by default, and your saved choice is kept. `/picky debug` switches verbose on and back.
 - **Skinner option:** loots every grey from skinnable corpses when you know Skinning, or (your switch) while grouped with a skinner, so the corpse can be skinned.
+
+### In development
+
+Done, not released yet.
+
+- **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
 
 <!-- feature-status:end -->
 

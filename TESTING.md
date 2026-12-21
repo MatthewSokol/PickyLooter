@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (0.2.0 Beta, 2026-12-19): 0 changes; unplayed rows from 0.2.0 are `[backlog]`, queued in Mod Todo
+Waiting since the last release (0.2.0 Beta, 2026-12-19): 1 change, 3 rows (2.2.22); unplayed rows from 0.2.0 are `[backlog]`, queued in Mod Todo
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -95,6 +95,14 @@ Start with `/picky debug` on and BugSack open.
 - [ ] 2.2.18.1 `[backlog]` `[P3]` `/picky demo leftover`: a window titled Made-up Wolf, marked DEMO, shows 7 slots; after a moment the money, Linen Cloth, Prairie Wolf Heart, Worn Mail Vest and Chipped Boar Tusks vanish one by one, each with a grey `Slot n (...)` chat line; Broken Tooth and Feeble Sword stay, and the window stays open
 - [ ] 2.2.18.2 `[backlog]` `[P3]` Next, Back or End tour hides the stand-in window; nothing was looted or saved (`/picky` shows your own settings after End tour)
 - [ ] 2.2.18.3 `[P4]` Dev build: `/picky demo shots` hides the stand-in window's DEMO marker too, and a second `/picky demo shots` brings it back
+
+</details>
+
+<details open><summary><strong>2.2.22 LagLens reports (#22) [P1]</strong> · 0 / 3</summary>
+
+- [ ] 2.2.22.1 `[beta]` `[P1]` Litmus, with LagLens on: `/reload`, no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper)
+- [ ] 2.2.22.2 `[backlog]` `[P3]` With LagLens off (AddOns list), PickyLooter loots as usual and `/picky test` passes, with a warning that LagLens isn't loaded
+- [ ] 2.2.22.3 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
 
 </details>
 
