@@ -224,7 +224,8 @@ end })
 function LOAD_ADDON()
   local ns = {}
   for _, f in ipairs(ADDON_FILES) do
-    local chunk, err = load(f.src, "@" .. f.name)
+    local skip = rawget(_G, "SKIP_FILES") and SKIP_FILES[f.name]
+    local chunk, err = load(skip and "" or f.src, "@" .. f.name) -- SKIP_FILES: a file the client didn't load
     if not chunk then
       print("COMPILE ERROR " .. err)
     else

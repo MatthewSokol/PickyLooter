@@ -10,6 +10,12 @@
 
 local ADDON, ns = ...
 
+-- LagLens defaults: LagLensReports.lua (loaded after this file) replaces them. They keep looting working
+-- when that file isn't loaded, e.g. a /reload after an update that added it (TOCs are read at startup).
+ns.lag = { windows = 0, passes = 0 }
+function ns.LagCount() end
+function ns.LagMark() end
+
 ns.DEFAULTS = {
   enabled = true,
   minCopper = 100,        -- 1 silver
@@ -253,6 +259,7 @@ local function Pass(final)
         if why:find("full stack") then ns.JournalOnce("acc-loot-full-stack", true) end
         took = took + 1
         LootSlot(slot)
+        if state.blocked then break end -- ADDON_ACTION_BLOCKED fires inside LootSlot: stop at the first
       elseif action == "wait" then
         state.waiting = state.waiting + 1
       elseif value then
@@ -326,9 +333,9 @@ ev:SetScript("OnEvent", function(_, event, a1)
   elseif event == "LOOT_CLOSED" then
     state.open, state.waiting, state.pending = false, 0, {}
   elseif (event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN") and a1 == ADDON then
+    if not state.blocked then ns.LagMark("looting blocked by the game") end
     state.blocked = true
     ns.Journal("acc-loot-unblocked", false, event)
-    ns.LagMark("looting blocked by the game")
     ns.Print("|cffff4040The game blocked PickyLooter's looting (%s).|r Loot by hand for now, and please report it.", event)
   end
 end)

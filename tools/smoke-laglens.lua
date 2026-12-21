@@ -39,3 +39,5 @@ EXPECT("no marks in normal looting", #calls.marks == 0)
 
 FIRE("ADDON_ACTION_BLOCKED", "PickyLooter", "LootSlot")
 EXPECT("blocked looting is marked", calls.marks[1] == "looting blocked by the game", tostring(calls.marks[1]))
+FIRE("ADDON_ACTION_BLOCKED", "PickyLooter", "LootSlot")
+EXPECT("blocked again: still one mark", #calls.marks == 1, #calls.marks)

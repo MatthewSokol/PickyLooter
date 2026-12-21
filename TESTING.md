@@ -100,7 +100,7 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.24 LagLens reports (#24) [P1]</strong> · 0 / 3</summary>
 
-- [ ] 2.2.24.1 `[beta]` `[P1]` Litmus, with LagLens on: `/reload`, no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper)
+- [ ] 2.2.24.1 `[beta]` `[P1]` Litmus, with LagLens on: restart the game fully (a new file: `/reload` won't load it), no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper)
 - [ ] 2.2.24.2 `[backlog]` `[P3]` With LagLens off (AddOns list), PickyLooter loots as usual and `/picky test` passes, with a warning that LagLens isn't loaded
 - [ ] 2.2.24.3 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
 

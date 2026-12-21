@@ -6,7 +6,7 @@
 local ADDON, ns = ...
 
 -- Session totals, also shown by the provider.
-ns.lag = { windows = 0, passes = 0 }
+ns.lag = ns.lag or { windows = 0, passes = 0 }
 
 -- Work done (Core.lua calls these): constant keys only, no strings built here.
 function ns.LagCount(key, n)
