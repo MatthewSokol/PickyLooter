@@ -160,6 +160,8 @@ Add("client.api", "Loot API this addon calls exists", "Client", function()
   c.eq("C_Timer.After", type(C_Timer and C_Timer.After), "function")
   c.eq("UIDropDownMenu_Initialize", type(UIDropDownMenu_Initialize), "function")
   if not (Enum and Enum.LootSlotType) then c.warn("Enum.LootSlotType", "missing: using 0-3") end
+  local tipInfo = rawget(_G, "C_TooltipInfo")
+  if not (tipInfo and tipInfo.GetUnit) then c.warn("C_TooltipInfo.GetUnit", "missing: skinnable check uses a scan tooltip") end
   if not UNIT_SKINNABLE_LEATHER then c.warn("UNIT_SKINNABLE_LEATHER", "missing: every corpse counts as skinnable") end
   if not (IsPlayerSpell or IsSpellKnown or GetSkillLineInfo) then c.warn("Skinning detection", "no API: skinSelf can't work") end
   return c.result("Everything is there")

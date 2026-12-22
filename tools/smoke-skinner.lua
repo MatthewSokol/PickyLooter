@@ -43,3 +43,27 @@ EXPECT("party off: left", not LOOTED(100))
 END_LOOT()
 
 EXPECT_JOURNAL({ "acc-lootall-skinner-self", "acc-lootall-skinner-party" })
+
+-- C_TooltipInfo reads the corpse without a tooltip frame; a secret line counts as unreadable (skinnable).
+SLASH("skin on")
+STUB_SKINS, STUB_CORPSE, STUB_TIPINFO_CALLS = true, "secret", 0
+OPEN_LOOT({ { id = 100 } })
+EXPECT("secret tooltip line: looted (counts as skinnable)", LOOTED(100))
+EXPECT("read through C_TooltipInfo", STUB_TIPINFO_CALLS > 0)
+END_LOOT()
+EXPECT("no scan tooltip frame made", rawget(_G, "PickyLooterScanTip") == nil)
+
+-- Without C_TooltipInfo: the scan tooltip, hidden after reading.
+local saved = C_TooltipInfo
+C_TooltipInfo = nil
+STUB_CORPSE = "plain"
+OPEN_LOOT({ { id = 100 } })
+EXPECT("scan tooltip, not skinnable: left", not LOOTED(100))
+END_LOOT()
+STUB_CORPSE = "skinnable"
+OPEN_LOOT({ { id = 100 } })
+EXPECT("scan tooltip, skinnable: looted", LOOTED(100))
+END_LOOT()
+local tip = rawget(_G, "PickyLooterScanTip")
+EXPECT("scan tooltip hidden after reading", tip and not (tip.IsShown and tip:IsShown()))
+C_TooltipInfo = saved

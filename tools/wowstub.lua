@@ -186,6 +186,20 @@ function CreateFrame(kind, name, parent, template)
   return f
 end
 
+-- C_TooltipInfo: the same corpse lines, read without a frame. STUB_CORPSE "secret" gives a secret line.
+STUB_TIPINFO_CALLS = 0
+STUB_SECRET = setmetatable({}, { __eq = function() error("attempt to compare a secret value") end })
+issecretvalue = function(v) return v == nil and false or rawequal(v, STUB_SECRET) end
+C_TooltipInfo = {
+  GetUnit = function()
+    STUB_TIPINFO_CALLS = (STUB_TIPINFO_CALLS or 0) + 1
+    local lines = { { leftText = "Wolf" } }
+    if STUB_CORPSE == "skinnable" then lines[2] = { leftText = "Skinnable" } end
+    if STUB_CORPSE == "secret" then lines[2] = { leftText = STUB_SECRET } end
+    return { lines = lines }
+  end,
+}
+
 Settings = {
   RegisterCanvasLayoutCategory = function(panel, n)
     STUB_CATEGORY = { panel = panel, name = n, GetID = function() return 42 end }

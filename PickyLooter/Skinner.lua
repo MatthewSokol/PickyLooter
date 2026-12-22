@@ -28,20 +28,46 @@ function ns.KnowsSkinning()
   return false
 end
 
--- Hidden tooltip for reading "Skinnable" off a dead unit.
+-- Does a tooltip line say `text`? true, false, or nil when the line is a secret value (can't be compared).
+local function LineSays(s, text)
+  local secret = rawget(_G, "issecretvalue")
+  if secret and secret(s) then return nil end
+  return s == text
+end
+
+-- Reads "Skinnable" off a dead unit's tooltip: true, false, or nil when it can't be read.
+-- C_TooltipInfo reads the lines without a tooltip frame, so no Blizzard tooltip code runs tainted by us.
+-- (A GameTooltipTemplate frame made Blizzard watch the unit's health, a secret value on Forever, and its
+-- health bar threw hundreds of errors per loot window.)
 local tip
 local function TooltipSays(unit, text)
+  local info = rawget(_G, "C_TooltipInfo")
+  if info and info.GetUnit then
+    local ok, data = pcall(info.GetUnit, unit)
+    if not ok or type(data) ~= "table" or type(data.lines) ~= "table" then return nil end
+    local unreadable = false
+    for _, line in ipairs(data.lines) do
+      local says = LineSays(line.leftText, text)
+      if says then return true elseif says == nil then unreadable = true end
+    end
+    if unreadable then return nil end
+    return false
+  end
+  -- Clients without C_TooltipInfo: a hidden scan tooltip, hidden again after reading so it stops
+  -- watching the unit.
   if not tip then
     tip = CreateFrame("GameTooltip", "PickyLooterScanTip", nil, "GameTooltipTemplate")
   end
   tip:SetOwner(WorldFrame or UIParent, "ANCHOR_NONE")
   tip:ClearLines()
   tip:SetUnit(unit)
+  local found = false
   for i = 1, tip:NumLines() or 0 do
     local line = _G["PickyLooterScanTipTextLeft" .. i]
-    if line and line:GetText() == text then return true end
+    if line and LineSays(line:GetText(), text) then found = true; break end
   end
-  return false
+  tip:Hide()
+  return found
 end
 
 -- true, false, or nil when the corpse can't be read.
