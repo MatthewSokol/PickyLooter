@@ -1,0 +1,8 @@
+{
+  "project": 1840675,
+  "page": "authors.curseforge.com/#/projects/1840675/default-relations",
+  "readAt": "2026-12-22T01:40:32Z",
+  "defaultRelations": [
+    { "project": "Speedy AutoLoot", "slug": "speedyautoloot", "type": "Incompatible", "lastUpdated": "2026-12-02" }
+  ]
+}
