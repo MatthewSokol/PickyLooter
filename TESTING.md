@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (1.0.0 Beta, 2026-12-21): 0 changes; 2.2.24.3 waits for a few days of LagLens data
+Waiting since the last release (1.0.0 Release, promoted 2026-12-22 on the user's word): 0 changes; 2.2.24.3 moved to the testing backlog
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -102,7 +102,7 @@ Start with `/picky debug` on and BugSack open.
 
 - [x] 2.2.24.1 `[beta]` `[P1]` Litmus, with LagLens on: restart the game fully (a new file: `/reload` won't load it), no Lua errors; loot two corpses, then `/laglens api` lists PickyLooter with its counts (windows, passes, slots read) and its state (on, window open, min copper) — passed 2026-12-21 at Skull Rock (minimum 51c), the user's word
 - [ ] 2.2.24.2 `[backlog]` `[P3]` With LagLens off (AddOns list), PickyLooter loots as usual and `/picky test` passes, with a warning that LagLens isn't loaded
-- [ ] 2.2.24.3 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
+- [ ] 2.2.24.3 `[backlog]` `[P2]` (was `[release]`; 1.0.0 promoted before it ran, 2026-12-22) After a few days of play, LagLens's saved data shows no performance issue from PickyLooter: no snapshot with it in `cpu.top`, no watch snapshot triggered by it, and `watchLog.PickyLooter` low (`maxMs`, `slowFrames`); no Lua errors from it `auto validated · LagLens.lua`
 
 </details>
 
