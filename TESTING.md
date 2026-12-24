@@ -109,7 +109,7 @@ Start with `/picky debug` on and BugSack open.
 <details open><summary><strong>2.2.25 Skinner tooltip: no health bar errors (#25) [P0]</strong> · 0 / 2</summary>
 
 - [ ] 2.2.25.1 `[beta]` `[P0]` On the character with Skinning, `/reload`, then loot 10 or more skinnable corpses, some targeted and some under the mouse: no `HealthBar.lua:8` error in BugSack, and every grey on a skinnable corpse is looted (cheap ones too) `auto validated · !BugGrabber.lua` for the errors
-- [ ] 2.2.25.2 `[release]` `[P2]` LagLens: `watchLog.PickyLooter` stays under about 1 ms `maxMs` with `slowFrames` 0, and no hitch snapshot with a loot+ mark is charged to PickyLooter `auto validated · LagLens.lua`
+- [ ] 2.2.25.2 `[release]` `[P2]` Soft check, LagLens: `watchLog.PickyLooter` stays under about 1 ms `maxMs` with `slowFrames` 0. A hitch snapshot with a loot+ mark charged to PickyLooter doesn't fail this row: it goes to Perf Tuning as a report (outside stalls get charged to whatever code is running) `auto validated · LagLens.lua`
 
 </details>
 
