@@ -8,6 +8,7 @@
 // has the required steps, ok, for the installed version and written after the install; BugGrabber saved no
 // PickyLooter errors since the install. Account folder names are masked in the output.
 const fs = require("fs"), path = require("path");
+const { fileInstallTime } = require("./install-time");
 const { lua, lauxlib, lualib, to_luastring } = require("fengari");
 
 const args = process.argv.slice(2);
@@ -29,8 +30,9 @@ let installTime = 0, version = null;
 for (const f of fs.readdirSync(src, { recursive: true })) {
   const dst = path.join(installed, f);
   if (!fs.existsSync(dst)) { fail(`installed copy is missing ${f}`); continue; }
-  if (fs.statSync(dst).isDirectory()) continue;
-  installTime = Math.max(installTime, fs.statSync(dst).mtimeMs);
+  const st = fs.statSync(dst);
+  if (st.isDirectory()) continue;
+  installTime = Math.max(installTime, fileInstallTime(st)); // creation or modified time, never in the future
   if (!/\.(lua|toc|xml)$/.test(f)) { // images and other binary files: byte for byte
     if (!fs.readFileSync(path.join(src, f)).equals(fs.readFileSync(dst))) fail(`installed ${f} differs from the repo`);
     continue;
@@ -38,6 +40,7 @@ for (const f of fs.readdirSync(src, { recursive: true })) {
   if (strip(fs.readFileSync(path.join(src, f), "utf8")) !== strip(fs.readFileSync(dst, "utf8"))) fail(`installed ${f} differs from the repo`);
   if (f.endsWith(".toc")) version = (fs.readFileSync(dst, "utf8").match(/^## Version:\s*(.+?)\s*$/m) || [])[1];
 }
+installTime = Math.min(installTime, Date.now()); // never in the future
 if (!failed) pass(`installed copy matches the repo (version ${version})`);
 
 // SavedVariables files are Lua; run them in a VM and hand the named global back as JSON.
