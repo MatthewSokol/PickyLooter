@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (1.0.0 Release, promoted 2026-12-22 on the user's word): 1 change (#25, Skinner tooltip fix, P0); 2.2.24.3 moved to the testing backlog
+Waiting since the last release (1.0.1 Beta, shipped 2026-12-25, CurseForge file 10605121): 0 changes. 1.0.1 Release waits on 2.2.25.2 and 3 play days; Beta deadline 2027-01-01
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
