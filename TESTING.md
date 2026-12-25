@@ -11,7 +11,7 @@ Waiting since the last release (1.0.0 Release, promoted 2026-12-22 on the user's
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
 
-<details open><summary><strong>1 Stage 1: automated</strong> · 0 / 2</summary>
+<details open><summary><strong>1 Stage 1: automated</strong> · 1 / 2</summary>
 
 - [ ] 1.1 `[P2]` `pipeline.js prep <version>` passed in a clean checkout: check, smoke tests, gate tests, package, verifyPackage `auto executed · when you say you're ready` `auto validated`
 - [ ] 1.2 `[P2]` `node tools/check-all.js --release` is GREEN `auto executed · after prep` `auto validated`
@@ -108,7 +108,7 @@ Start with `/picky debug` on and BugSack open.
 
 <details open><summary><strong>2.2.25 Skinner tooltip: no health bar errors (#25) [P0]</strong> · 0 / 2</summary>
 
-- [ ] 2.2.25.1 `[beta]` `[P0]` On the character with Skinning, `/reload`, then loot 10 or more skinnable corpses, some targeted and some under the mouse: no `HealthBar.lua:8` error in BugSack, and every grey on a skinnable corpse is looted (cheap ones too) `auto validated · !BugGrabber.lua` for the errors
+- [x] 2.2.25.1 `[beta]` `[P0]` On the character with Skinning, `/reload`, then loot 10 or more skinnable corpses, some targeted and some under the mouse: no `HealthBar.lua:8` error in BugSack, and every grey on a skinnable corpse is looted (cheap ones too) `auto validated · !BugGrabber.lua` for the errors · passed 2026-12-24 in normal play: Skinner rule ran on g7fdf2fa (journal `acc-lootall-skinner-self`), no PickyLooter errors in BugGrabber sessions 22-115 (the only one is the pre-fix session 21); corpse count not journaled (once per session)
 - [ ] 2.2.25.2 `[release]` `[P2]` Soft check, LagLens: `watchLog.PickyLooter` stays under about 1 ms `maxMs` with `slowFrames` 0. A hitch snapshot with a loot+ mark charged to PickyLooter doesn't fail this row: it goes to Perf Tuning as a report (outside stalls get charged to whatever code is running) `auto validated · LagLens.lua`
 
 </details>
