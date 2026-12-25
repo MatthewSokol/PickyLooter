@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-25
+
 ### Fixed
 - **Skinners:** checking whether a corpse is skinnable no longer causes hundreds of Lua errors (HealthBar.lua) when a loot window opens. PickyLooter reads the corpse's tooltip text without a tooltip frame.
 
