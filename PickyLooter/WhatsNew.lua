@@ -5,6 +5,8 @@
 local ADDON, ns = ...
 
 ns.WhatsNew = {
+  { v = "1.0.1",
+    "Fixed: Skinners no longer get HealthBar Lua errors when a loot window opens." },
   { v = "1.0.0",
     "New: with LagLens installed (optional), your loot counts show in its lag reports." },
   { v = "0.1.0",
