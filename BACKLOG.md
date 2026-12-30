@@ -6,6 +6,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Next
 
+- [ ] P1 **Screenshot sitting 2026-12-31 9:30 AM:** new `docs/screenshots/skinner-chat.png` from `/picky demo skin` (the Skinner rule, shipped 0.0.1, has no picture); checklist page https://claude.ai/artifact/857pBvrEHwFWeDMorGNSbb; game swap to PickyLooter + BugGrabber + BugSack, restore after; crop, README + listing caption, gallery upload (Broad tasks booking, 2026-12-30; level: none)
 - [ ] P2 **CurseForge listing for 0.2.0:** upload the 6 images on the Images tab (docs/listing.md order), add the Relation Incompatible: SpeedyAutoLoot, then paste the regenerated description (TESTING 2.2.15.1); by hand, the shipped Beta's page has no images yet (0.2.0 Beta; none)
 - [ ] P3 **LagLens relation:** plan page made 2026-12-22, waits on the user's ticks; add LagLens (project 1888231) as an Optional Dependency relation on CurseForge, through an approval page and backup (LagLens session, 2026-12-21; P3)
 - [x] **Listing images:** a default logo is in `docs/logo.png` (replace it if you like); three or four screenshots and a 5 to 15 second GIF, in game with every name hidden (paths in `docs/listing.md`); needs the in-game test first (wow-mod-seo; none)
