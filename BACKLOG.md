@@ -15,6 +15,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Later
 
+- [ ] P4 **Settings in a fight:** `ns.OpenSettings` (Options.lua) calls Settings.OpenToCategory without checking InCombatLockdown(); in combat the game blocks it (ADDON_ACTION_BLOCKED). Print one chat line, wait for PLAYER_REGEN_ENABLED, then open the page (as Goal Getter / Draft Pick do); ride along with the next Options change (Perf Tuning row 46, 2026-12-31; patch)
 - [ ] P4 **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
   - [ ] P4 `docs/screenshots/minimum-settings.png`: the world faintly shows through Blizzard's see-through options panel (terrain and a dark silhouette left of centre, plain once brightened). Staging: only PickyLooter on (plus BugGrabber/BugSack if wanted), no demo running (`/picky demo off`), stand indoors with the camera against a dark wall, `/picky`, mouse off the panel; capture the PickyLooter title down to the Chat logging dropdown at the same scale; change no setting (chat logging stays as saved)
 - [ ] P4 **Classic Era on CurseForge:** uploads list only WoW Forever (`CF_GAME_VERSION=1.60.1`) though the TOC also says 11509; add the Classic Era game version once a build has been played there (none)
