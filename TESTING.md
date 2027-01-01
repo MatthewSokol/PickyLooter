@@ -6,7 +6,7 @@ Every row starts with an outline id, so you can say "2.2.1.3 is in trouble". Jou
 
 ```
 Build under test: <commit> (<git describe>), stamped <date>        Open problems: 0
-Waiting since the last release (1.0.1 Beta, shipped 2026-12-25, CurseForge file 10605121): 0 changes. 1.0.1 Release waits on 2.2.25.2 and 3 play days; Beta deadline 2027-01-01
+Waiting since the last release (1.0.1 Release, promoted 2027-01-01 at its Beta deadline on the user's go-ahead): 0 changes; 2.2.25.2 moved to the testing backlog (known issue in the 1.0.1 notes)
 ```
 
 `wow-env` means `node ~/.claude/skills/wow-mod-dev/scripts/wow-env.js`. The game must be fully closed for every wow-env command.
@@ -109,7 +109,7 @@ Start with `/picky debug` on and BugSack open.
 <details open><summary><strong>2.2.25 Skinner tooltip: no health bar errors (#25) [P0]</strong> · 0 / 2</summary>
 
 - [x] 2.2.25.1 `[beta]` `[P0]` On the character with Skinning, `/reload`, then loot 10 or more skinnable corpses, some targeted and some under the mouse: no `HealthBar.lua:8` error in BugSack, and every grey on a skinnable corpse is looted (cheap ones too) `auto validated · !BugGrabber.lua` for the errors · passed 2026-12-24 in normal play: Skinner rule ran on g7fdf2fa (journal `acc-lootall-skinner-self`), no PickyLooter errors in BugGrabber sessions 22-115 (the only one is the pre-fix session 21); corpse count not journaled (once per session)
-- [ ] 2.2.25.2 `[release]` `[P2]` Soft check, LagLens: `watchLog.PickyLooter` stays under about 1 ms `maxMs` with `slowFrames` 0. A hitch snapshot with a loot+ mark charged to PickyLooter doesn't fail this row: it goes to Perf Tuning as a report (outside stalls get charged to whatever code is running) `auto validated · LagLens.lua`
+- [ ] 2.2.25.2 `[backlog]` `[P2]` Soft check, LagLens: `watchLog.PickyLooter` stays under about 1 ms `maxMs` with `slowFrames` 0. A hitch snapshot with a loot+ mark charged to PickyLooter doesn't fail this row: it goes to Perf Tuning as a report (outside stalls get charged to whatever code is running) `auto validated · LagLens.lua`
 
 </details>
 
