@@ -28,3 +28,21 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Done (2026-12-20, finished by 18:07 UTC):** sign-in checked first; social link added and General saved ("Changes saved successfully"); source set to GitHub with the repo URL and saved. Read back: social link GitHub (type 13) https://github.com/MatthewSokol/PickyLooter; source host GitHub, https://github.com/MatthewSokol/PickyLooter, no automatic packaging.
 - **Not done:** nothing.
 - **Validation:** pending: the validation page, checked in incognito.
+
+## 2027-01-02: description, LagLens relation and file name (project 1840675)
+
+- **Plan:** https://claude.ai/artifact/7HSTQCUjorZvWipuGTATEA, rows 1.1, 1.2, 1.3, 1.4:
+  - 1.1 replace the description
+  - 1.2 LagLens (1888231) as an Optional Dependency by default
+  - 1.3 the same on file 1.0.1 (10605121)
+  - 1.4 rename that file from "PickyLooter 1.0.1 (Beta)" to "PickyLooter 1.0.1"
+- **Approved:** every row ticked and "Proceed with UI driven update" clicked 2027-01-02 02:16:01 UTC; what was ticked matched each row.
+- **Backup:** `docs/curseforge-backup/2027-01-02/`: description, summary, relations and newest files, read 02:16:59 UTC, before any change.
+- **Done (project id and sign-in checked first):**
+  - 1.1 description saved and read back after 02:21:33 UTC: 1216 words the same as `docs/curseforge-description.md` at 583f73b, 9 headings, 6 pictures, no missing links.
+  - 1.2 saved and read back 02:22:19 UTC; Speedy AutoLoot stays Incompatible.
+  - 1.3 submitted and read back 02:23:32 UTC. Submitting the form re-saved its notes as HTML instead of Markdown; the words are unchanged.
+  - 1.4 in the same save, read back 02:23:32 UTC; Release type and game version unchanged.
+- **Not done:** nothing.
+- **Public pages:** at 02:32 UTC, signed out, the description matched word for word and the relations page listed the new ones.
+- **Validation:** https://claude.ai/artifact/PixM95DRUgK2aeUt25GbRp, section 2, pending the user's check.
