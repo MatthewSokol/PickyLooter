@@ -85,9 +85,7 @@ PickyLooter only loots inside a loot window you opened yourself, one slot at a t
 <!-- feature-status:start -->
 ## Feature status
 
-### In Beta
-
-In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
+### Released
 
 - **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
 - **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.

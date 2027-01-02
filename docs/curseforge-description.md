@@ -17,17 +17,17 @@ For WoW Forever (interface 16001) and Classic Era (11509).
 
 ## Screenshots
 
-![PickyLooter takes each slot worth having; only the cheap greys stay on the corpse](docs/screenshots/leftover.gif)
+![PickyLooter takes each slot worth having; only the cheap greys stay on the corpse](https://media.forgecdn.net/attachments/2438/697/01-leftover-gif.gif)
 
-![What's left: the cheap greys, in the demo's stand-in loot window](docs/screenshots/leftover-loot-window.png)
+![What's left: the cheap greys, in the demo's stand-in loot window](https://media.forgecdn.net/attachments/2438/698/02-leftover-loot-window-png.png)
 
-![Verbose chat logging: each loot slot's decision and why](docs/screenshots/leftover-chat.png)
+![Verbose chat logging: each loot slot's decision and why](https://media.forgecdn.net/attachments/2438/699/03-leftover-chat-png.png)
 
-![The settings: the minimum in gold, silver and copper and every rule on one page](docs/screenshots/minimum-settings.png)
+![The settings: the minimum in gold, silver and copper and every rule on one page](https://media.forgecdn.net/attachments/2438/700/04-minimum-settings-png.png)
 
-![Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it is looted](docs/screenshots/full-stack-chat.png)
+![Full-stack value: a 14c Broken Tooth stacks to 10, worth 1s 40c a bag slot, so it is looted](https://media.forgecdn.net/attachments/2438/701/05-full-stack-chat-png.png)
 
-![The chat report: one cheap grey stack left on the corpse, worth 55c](docs/screenshots/chat-report-chat.png)
+![The chat report: one cheap grey stack left on the corpse, worth 55c](https://media.forgecdn.net/attachments/2438/702/06-chat-report-chat-png.png)
 
 Screenshots are from `/picky demo`, the built-in tour, with made-up settings.
 
@@ -86,9 +86,7 @@ PickyLooter only loots inside a loot window you opened yourself, one slot at a t
 <!-- feature-status:start -->
 ## Feature status
 
-### In Beta
-
-In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
+### Released
 
 - **LagLens reports:** with [LagLens](https://www.curseforge.com/projects/1888231) installed, PickyLooter counts its loot windows, passes, slots read and looted and price waits, and gives LagLens its state (on, window open, pending, the minimum and options), so a lag snapshot shows whether looting was busy. Without LagLens it does nothing.
 - **Leftover demo** (`/picky demo leftover`): a stand-in loot window, marked DEMO, plays out what PickyLooter takes slot by slot, with the verbose chat line for each, until only the cheap greys are left. It loots nothing.
