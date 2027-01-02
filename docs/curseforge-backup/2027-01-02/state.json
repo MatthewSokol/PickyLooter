@@ -1,0 +1,95 @@
+{
+  "project": 1840675,
+  "readAt": "2027-01-02T02:16:59.779Z",
+  "name": "PickyLooter (Grey Loot Filter)",
+  "slug": "pickylooter-grey-loot-filter",
+  "summary": "Auto-loots everything except grey items worth less than your minimum, judged by the stack's vendor value. (Forever and Classic Era)",
+  "defaultRelations": [
+    {
+      "id": 87819,
+      "projectAvatar": "https://media.forgecdn.net/avatars/878/230/638304736741909454.png",
+      "projectClassSlug": "addons",
+      "projectCreationDate": "2018-06-02T19:01:53.960Z",
+      "projectGameSlug": "wow",
+      "projectLastUpdated": "2026-12-02T17:22:05.490Z",
+      "projectName": "Speedy AutoLoot",
+      "projectSlug": "speedyautoloot",
+      "relatedProjectId": 295182,
+      "type": 5
+    }
+  ],
+  "files": [
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-25T17:49:17.847Z",
+      "displayName": "PickyLooter 1.0.1 (Beta)",
+      "downloadUrl": "https://edge.forgecdn.net/files/10605/121/PickyLooter-1.0.1.zip",
+      "downloads": 11,
+      "externalDownloads": 0,
+      "fileName": "PickyLooter-1.0.1.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10605121,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 1,
+      "size": 33993,
+      "status": 4
+    },
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-21T23:22:29.620Z",
+      "displayName": "PickyLooter 1.0.0 (Beta)",
+      "downloadUrl": "https://edge.forgecdn.net/files/10513/188/PickyLooter-1.0.0.zip",
+      "downloads": 31,
+      "externalDownloads": 0,
+      "fileName": "PickyLooter-1.0.0.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10513188,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 1,
+      "size": 33449,
+      "status": 4
+    },
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-19T03:48:21.863Z",
+      "displayName": "PickyLooter 0.2.0 (Beta)",
+      "downloadUrl": "https://edge.forgecdn.net/files/10428/600/PickyLooter-0.2.0.zip",
+      "downloads": 16,
+      "externalDownloads": 0,
+      "fileName": "PickyLooter-0.2.0.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10428600,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 2,
+      "size": 31896,
+      "status": 4
+    }
+  ]
+}
